@@ -1,0 +1,605 @@
+﻿@model TapChiKhoaHoc.ViewModels.GuiBaiViewModel
+@{
+    Layout = "_Layout";
+}
+
+<div class="container my-4">
+    <div class="row">
+        <div class="col-md-1 mb-3">
+            <div class="sticky-top" style="top: 80px; z-index: 10;">
+                <a asp-controller="tacgia" asp-action="Index"
+                   class="back-arrow-icon"
+                   title="Quay lại trang chủ">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-11">
+
+            <form method="post" enctype="multipart/form-data" asp-action="GuiBai" id="formGuiBai">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="CurrentAuthorId" />
+                <input type="hidden" asp-for="CurrentAuthorName" />
+                <input type="hidden" asp-for="CurrentAuthorEmail" />
+                <input type="hidden" asp-for="CurrentAuthorCoQuan" />
+
+                <div class="mb-3">
+                    <h4 class="mb-0 fw-bold text-uppercase" style="color: rgb(0, 44, 65);">Nộp bài báo mới</h4>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8">
+
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-header bg-light">
+                                <h6 class="mb-0 fw-bold">1. Thông tin chung & Cam kết</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-bold" asp-for="NgonNgu">Ngôn ngữ</label>
+                                        <select class="form-select" asp-for="NgonNgu">
+                                            <option value="VN" selected>Tiếng Việt</option>
+                                            <option value="EN">Tiếng Anh</option>
+                                        </select>
+                                        <span asp-validation-for="NgonNgu" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-bold" asp-for="LinhVucId">Chuyên mục (Lĩnh vực)</label>
+                                        <select class="form-select" asp-for="LinhVucId" asp-items="@Model.DanhSachLinhVuc">
+                                        </select>
+                                        <span asp-validation-for="LinhVucId" class="text-danger small"></span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3 p-3 bg-light rounded border" style="font-size: 0.9rem;">
+                                    <label class="form-label fw-bold text-primary">Yêu cầu bắt buộc</label>
+                                    <div class="form-check">
+                                        <input asp-for="CbPhuHop" class="form-check-input" type="checkbox" />
+                                        <label asp-for="CbPhuHop" class="form-check-label">
+                                            Sự phù hợp với mục đích - phạm vi của Tạp chí.
+                                        </label>
+                                        <span asp-validation-for="CbPhuHop" class="text-danger d-block small"></span>
+                                    </div>
+                                    <div class="form-check">
+                                        <input asp-for="CbChinhSach" class="form-check-input" type="checkbox" />
+                                        <label asp-for="CbChinhSach" class="form-check-label">
+                                            Tuân thủ các chính sách gửi bài, phản biện, biên tập.
+                                        </label>
+                                        <span asp-validation-for="CbChinhSach" class="text-danger d-block small"></span>
+                                    </div>
+                                    <div class="form-check">
+                                        <input asp-for="CbBanQuyen" class="form-check-input" type="checkbox" />
+                                        <label asp-for="CbBanQuyen" class="form-check-label">
+                                            Chịu trách nhiệm hoàn toàn trước pháp luật về Bản quyền.
+                                        </label>
+                                        <span asp-validation-for="CbBanQuyen" class="text-danger d-block small"></span>
+                                    </div>
+                                    <div class="form-check">
+                                        <input asp-for="CbCamKet" class="form-check-input" type="checkbox" />
+                                        <label asp-for="CbCamKet" class="form-check-label">
+                                            Cam kết bài viết chưa từng được công bố ở nơi khác.
+                                        </label>
+                                        <span asp-validation-for="CbCamKet" class="text-danger d-block small"></span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold" asp-for="TieuDeVN">Tên bài báo (Tiếng Việt)<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" asp-for="TieuDeVN" placeholder="Nhập tiêu đề tiếng Việt..." maxlength="255">
+                                    <span asp-validation-for="TieuDeVN" class="text-danger small"></span>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold" asp-for="TieuDeEN">Tên bài báo (Tiếng Anh)<span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" asp-for="TieuDeEN" placeholder="Nhập tiêu đề tiếng Anh..." maxlength="255">
+                                    <span asp-validation-for="TieuDeEN" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-header bg-light">
+                                <h6 class="mb-0 fw-bold">2. Nội dung chi tiết</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold" asp-for="TomTatVN">Tóm tắt (Tiếng Việt)<span class="text-danger">*</span></label>
+                                    <textarea class="form-control" rows="5" asp-for="TomTatVN" maxlength="4000" placeholder="Tối đa 4000 ký tự"></textarea>
+                                    <span asp-validation-for="TomTatVN" class="text-danger small"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold" asp-for="TomTatEN">Tóm tắt (Tiếng Anh)<span class="text-danger">*</span></label>
+                                    <textarea class="form-control" rows="5" asp-for="TomTatEN" maxlength="4000" placeholder="Tối đa 4000 ký tự"></textarea>
+                                    <span asp-validation-for="TomTatEN" class="text-danger small"></span>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold" asp-for="TuKhoa">Từ khóa<span class="text-danger">*</span></label>
+                                    <textarea class="form-control" rows="3" asp-for="TuKhoa" placeholder="Nhập mỗi từ khóa trên một dòng" maxlength="255"></textarea>
+                                    <span asp-validation-for="TuKhoa" class="text-danger small"></span>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold" asp-for="TaiLieuThamKhao">Tài liệu tham khảo<span class="text-danger">*</span></label>
+                                    <textarea class="form-control" rows="6" asp-for="TaiLieuThamKhao" ></textarea>
+                                    <span asp-validation-for="TaiLieuThamKhao" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center bg-light">
+                                <h6 class="mb-0 fw-bold">3. Danh sách tác giả</h6>
+                                <button type="button" class="btn btn-sm btn-navi" data-bs-toggle="modal" data-bs-target="#addAuthorModal">
+                                    <i class="fas fa-plus me-1"></i> Thêm đồng tác giả
+                                </button>
+                            </div>
+                            <div class="card-body">
+
+                                <div class="alert alert-info border-0 bg-light-info small mb-3">
+                                    <i class="fas fa-info-circle me-2 text-primary"></i>
+                                    <strong>Lưu ý:</strong> Bài báo bắt buộc phải có <strong>1 Tác giả chính</strong> và <strong>1 Tác giả liên hệ</strong>.
+                                </div>
+                                <div asp-validation-for="DongTacGia" class="text-danger small mb-2"></div>
+                                <div id="client-author-error" class="text-danger small mb-2 fw-bold" style="display:none;"></div>
+
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-sm align-middle" style="font-size: 0.9rem;">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Tên tác giả</th>
+                                                <th>Email</th>
+                                                <th>Đơn vị</th>
+                                                <th style="width: 30%;">Vai trò</th>
+                                                <th style="width: 50px;">Xóa</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="author-list-body">
+                                            <tr>
+                                                <td>
+                                                    @Model.CurrentAuthorName
+                                                    <input type="hidden" name="DongTacGia[0].TacGiaId" value="@Model.CurrentAuthorId" />
+                                                </td>
+                                                <td>@Model.CurrentAuthorEmail</td>
+                                                <td>@Model.CurrentAuthorCoQuan</td>
+                                                <td>
+                                                    <div class="form-check form-check-inline mb-1">
+                                                        <input class="form-check-input author-role-contact" type="checkbox" name="DongTacGia[0].IsTacGiaLienHe" value="true" checked readonly disabled>
+                                                        <label class="form-check-label small">Liên hệ</label>
+                                                        <input type="hidden" name="DongTacGia[0].IsTacGiaLienHe" value="true" />
+                                                    </div>
+                                                    <div class="form-check form-check-inline">
+                                                        <input class="form-check-input author-role-main" type="checkbox" name="DongTacGia[0].IsTacGiaChinh" value="true" id="author-0-is-main">
+                                                        <label class="form-check-label small" for="author-0-is-main">Chính</label>
+                                                    </div>
+                                                </td>
+                                                <td class="text-center">
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary" disabled>
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-4">
+
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-header bg-light">
+                                <h6 class="mb-0 fw-bold">4. Tệp tin đính kèm</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="alert alert-info small p-2">
+                                    <i class="fas fa-info-circle me-1"></i> Tệp tin bài báo chính là bắt buộc.
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small" asp-for="FileChinh">
+                                        <i class="fas fa-file-word text-primary me-1"></i>
+                                        Tệp chính (Word/PDF) <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="file" class="form-control form-control-sm" asp-for="FileChinh">
+                                    <span asp-validation-for="FileChinh" class="text-danger small"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small" asp-for="FilePhuLuc">
+                                        <i class="fas fa-file-archive text-muted me-1"></i>
+                                        Tệp phụ lục (Nếu có)
+                                    </label>
+                                    <input type="file" class="form-control form-control-sm" asp-for="FilePhuLuc">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small" asp-for="FileCamKet">
+                                        <i class="fas fa-file-signature text-muted me-1"></i>
+                                        Tệp cam kết (Nếu có)
+                                    </label>
+                                    <input type="file" class="form-control form-control-sm" asp-for="FileCamKet">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small" asp-for="FileHinhAnh">
+                                        <i class="fas fa-file-image text-muted me-1"></i>
+                                        Tệp hình ảnh (Nếu có)
+                                    </label>
+                                    <input type="file" class="form-control form-control-sm" asp-for="FileHinhAnh" multiple>
+                                </div>
+
+                                <hr class="my-3">
+
+                                <button type="submit" class="btn btn-navi w-100 py-2 fw-bold shadow-sm">
+                                    <i class="fas fa-paper-plane me-2"></i> GỬI BÀI VIẾT
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <div class="modal fade" id="addAuthorModal" tabindex="-1" aria-labelledby="addAuthorModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="addAuthorModalLabel">Thêm đồng tác giả</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p>Tìm kiếm tác giả hiện có trong hệ thống bằng email hoặc tên:</p>
+                            <div class="input-group mb-3">
+                                <input type="text" id="author-search-input" class="form-control" placeholder="Nhập email hoặc tên...">
+                                <button class="btn btn-primary" type="button" id="author-search-button">
+                                    <i class="fas fa-search"></i> Tìm
+                                </button>
+                            </div>
+                            <div id="author-search-results"></div>
+                            <hr>
+                            <h6>Hoặc tạo mới tác giả (nếu không tìm thấy):</h6>
+                            <div id="create-author-form">
+                                <div class="row">
+                                    <div class="col-md-6 mb-2">
+                                        <label class="form-label small">Họ tên:</label>
+                                        <input type="text" id="new-author-name" class="form-control form-control-sm">
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <label class="form-label small">Email:</label>
+                                        <input type="email" id="new-author-email" class="form-control form-control-sm">
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <label class="form-label small">Số điện thoại:</label>
+                                        <input type="tel" id="new-author-sdt" class="form-control form-control-sm">
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <label class="form-label small">Đơn vị công tác:</label>
+                                        <input type="text" id="new-author-coquan" class="form-control form-control-sm">
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-navi mt-2" id="create-and-add-author-btn">
+                                    <i class="fas fa-user-plus me-1"></i> Tạo và Thêm
+                                </button>
+                                <div id="create-author-error" class="text-danger small mt-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+            function setupCharacterCount(selector, limit) {
+                var $input = $(selector);
+                if ($input.length === 0) return;
+
+                var $label = $('label[for="' + $input.attr('id') + '"]');
+
+                if ($label.find('.char-counter').length === 0) {
+                    var $counter = $('<span class="text-muted fw-normal ms-2 small char-counter"></span>');
+                    $label.append($counter);
+                }
+                var $counter = $label.find('.char-counter');
+
+                var updateCount = function () {
+                    var currentLength = $input.val().length;
+
+                    if (limit) {
+                        $counter.text(`(${currentLength}/${limit})`);
+                        if (currentLength > limit) {
+                            $counter.removeClass('text-muted').addClass('text-danger fw-bold');
+                        } else {
+                            $counter.removeClass('text-danger fw-bold').addClass('text-muted');
+                        }
+                    } else {
+                        $counter.text(`(${currentLength} ký tự)`);
+                        $counter.removeClass('text-danger fw-bold').addClass('text-muted');
+                    }
+                };
+
+                $input.off('input propertychange');
+                $input.on('input propertychange', updateCount);
+                updateCount();
+            }
+
+            setupCharacterCount('#TieuDeVN', 255);
+            setupCharacterCount('#TieuDeEN', 255);
+            setupCharacterCount('#TomTatVN', 4000);
+            setupCharacterCount('#TomTatEN', 4000);
+            setupCharacterCount('#TuKhoa', 255);
+            setupCharacterCount('#TaiLieuThamKhao', 50000);
+
+            $.validator.addMethod("range", function(value, element, param) {
+                if (element.type === "checkbox") {
+                    return element.checked;
+                }
+                var val = parseFloat(value);
+                return this.optional(element) || (val >= param[0] && val <= param[1]);
+            });
+
+            $('input[type="checkbox"][data-val="true"]').on('change', function() {
+                var $this = $(this);
+                var form = $this.closest('form');
+                var validator = form.validate();
+                validator.element($this);
+            });
+
+            $('#formGuiBai').on('submit', function (e) {
+                let mainAuthorCount = $('.author-role-main:checked').length;
+                let contactAuthorCount = $('.author-role-contact:checked').length;
+
+                var isValid = true;
+                var errorMessage = "";
+
+                $('#client-author-error').hide().html('');
+
+                if (mainAuthorCount !== 1) {
+                    errorMessage += "<i class='fas fa-exclamation-circle me-1'></i> Bài báo phải có 1 'Tác giả chính' và 1 'Tác giả liên hệ'.<br>";
+                    isValid = false;
+                }
+
+                if (contactAuthorCount !== 1) {
+                    errorMessage += "<i class='fas fa-exclamation-circle me-1'></i> Bài báo phải có 1 'Tác giả chính' và 1 'Tác giả liên hệ'.<br>";
+                    isValid = false;
+                }
+
+                if (!isValid) {
+                    e.preventDefault();
+                    $('#client-author-error').html(errorMessage).show();
+                    $('html, body').animate({
+                        scrollTop: $("#client-author-error").offset().top - 100
+                    }, 500);
+                }
+            });
+
+            let authorIndex = 1;
+            $('#author-search-button').on('click', function () {
+                var query = $('#author-search-input').val();
+                var resultsContainer = $('#author-search-results');
+                resultsContainer.html('<p>Đang tìm...</p>');
+
+                $.get('@Url.Action("TimKiemTacGia", "TacGia")', { query: query }, function (data) {
+                    resultsContainer.html('');
+                    if (data && data.length > 0) {
+                        var list = $('<ul class="list-group"></ul>');
+                        data.forEach(function (author) {
+                            var item = $(`
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>${author.hoTen}</strong><br>
+                                        <small class="text-muted">${author.email} - ${author.coQuan || 'N/A'}</small>
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-navi add-author-btn"
+                                            data-id="${author.tacGiaId}"
+                                            data-name="${author.hoTen}"
+                                            data-email="${author.email}"
+                                            data-coquan="${author.coQuan || ''}">
+                                        <i class="fas fa-plus"></i> Thêm
+                                    </button>
+                                </li>
+                            `);
+                            list.append(item);
+                        });
+                        resultsContainer.append(list);
+                    } else {
+                        resultsContainer.html('<p class="alert alert-warning">Không tìm thấy tác giả nào.</p>');
+                    }
+                });
+            });
+
+            $('#author-search-results').on('click', '.add-author-btn', function () {
+                var button = $(this);
+                var id = button.data('id');
+                var name = button.data('name');
+                var email = button.data('email');
+                var coquan = button.data('coquan');
+
+                if ($(`input[value="${id}"]`).length > 0) {
+                    alert('Tác giả này đã có trong danh sách.');
+                    return;
+                }
+
+                var namePrefix = `DongTacGia[${authorIndex}]`;
+                let mainRoleLocked = $('.author-role-main:checked').length > 0;
+                let mainCheckboxDisabled = mainRoleLocked ? 'disabled' : '';
+                let mainLabelClass = mainRoleLocked ? 'text-muted' : '';
+                let memberCheckboxChecked = 'checked';
+
+                var newRow = `
+                    <tr>
+                        <td>
+                            ${name}
+                            <input type="hidden" name="${namePrefix}.TacGiaId" value="${id}" />
+                        </td>
+                        <td>${email}</td>
+                        <td>${coquan}</td>
+                        <td>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input author-role-main" type="checkbox" name="${namePrefix}.IsTacGiaChinh" value="true" ${mainCheckboxDisabled}>
+                                <label class="form-check-label small ${mainLabelClass}">Chính</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input author-role-member" type="checkbox" name="${namePrefix}.IsThanhVien" value="true" ${memberCheckboxChecked}>
+                                <label class="form-check-label small">Thành viên</label>
+                            </div>
+                        </td>
+                        <td class="text-center">
+                            <button type="button" class="btn btn-sm btn-outline-danger remove-author-btn">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+
+                $('#author-list-body').append(newRow);
+                authorIndex++;
+                button.text('Đã thêm').removeClass('btn-navi').addClass('btn-secondary').prop('disabled', true);
+            });
+
+            $('#author-list-body').on('click', '.remove-author-btn', function () {
+                $(this).closest('tr').remove();
+                if ($('.author-role-main:checked').length === 0) {
+                     $('.author-role-main').prop('disabled', false)
+                        .closest('.form-check').find('label').removeClass('text-muted');
+                }
+            });
+
+            $('#create-and-add-author-btn').on('click', function () {
+                var hoTen = $('#new-author-name').val().trim();
+                var email = $('#new-author-email').val().trim();
+                var sdt = $('#new-author-sdt').val().trim();
+                var coQuan = $('#new-author-coquan').val().trim();
+                var errorDiv = $('#create-author-error');
+
+                errorDiv.text('');
+
+                if (!hoTen || !email || !sdt || !coQuan) {
+                    errorDiv.html('<i class="fas fa-exclamation-triangle"></i> Vui lòng nhập đầy đủ: Họ tên, Email, SĐT và Đơn vị công tác.');
+                    return;
+                }
+                if (!email.toLowerCase().endsWith('@@gmail.com')) {
+                    errorDiv.html('<i class="fas fa-exclamation-triangle"></i> Email không hợp lệ.');
+                    return;
+                }
+                var phoneRegex = /^\d{10}$/;
+                if (!phoneRegex.test(sdt)) {
+                    errorDiv.html('<i class="fas fa-exclamation-triangle"></i> Số điện thoại phải là số và bao gồm đúng <strong>10 chữ số</strong>.');
+                    return;
+                }
+                var token = $('input[name="__RequestVerificationToken"]').val();
+                $(this).prop('disabled', true).text('Đang tạo...');
+
+                $.post('@Url.Action("TaoDongTacGia", "TacGia")',
+                {
+                    hoTen: hoTen,
+                    email: email,
+                    coQuan: coQuan,
+                    soDienThoai: sdt,
+                    __RequestVerificationToken: token
+                })
+                .done(function(author) {
+                    if ($(`input[value="${author.tacGiaId}"]`).length > 0) {
+                        alert('Tác giả này đã có trong danh sách.');
+                        $('#create-and-add-author-btn').prop('disabled', false).html('<i class="fas fa-user-plus me-1"></i> Tạo và Thêm');
+                        return;
+                    }
+
+                    var namePrefix = `DongTacGia[${authorIndex}]`;
+                    let mainRoleLocked = $('.author-role-main:checked').length > 0;
+                    let mainCheckboxDisabled = mainRoleLocked ? 'disabled' : '';
+                    let mainLabelClass = mainRoleLocked ? 'text-muted' : '';
+                    let memberCheckboxChecked = 'checked';
+
+                    var newRow = `
+                        <tr>
+                            <td>
+                                ${author.hoTen}
+                                <input type="hidden" name="${namePrefix}.TacGiaId" value="${author.tacGiaId}" />
+                            </td>
+                            <td>${author.email}</td>
+                            <td>${author.coQuan || ''}</td>
+                            <td>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input author-role-main" type="checkbox" name="${namePrefix}.IsTacGiaChinh" value="true" ${mainCheckboxDisabled}>
+                                    <label class="form-check-label small ${mainLabelClass}">Chính</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input author-role-member" type="checkbox" name="${namePrefix}.IsThanhVien" value="true" ${memberCheckboxChecked}>
+                                    <label class="form-check-label small">Thành viên</label>
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-sm btn-outline-danger remove-author-btn">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>`;
+
+                    $('#author-list-body').append(newRow);
+                    authorIndex++;
+                    $('#addAuthorModal').modal('hide');
+                    $('#new-author-name').val('');
+                    $('#new-author-email').val('');
+                    $('#new-author-sdt').val('');
+                    $('#new-author-coquan').val('');
+                    errorDiv.text('');
+                })
+                .fail(function(xhr) {
+                    errorDiv.html('<i class="fas fa-times-circle"></i> ' + xhr.responseText);
+                })
+                .always(function() {
+                    $('#create-and-add-author-btn').prop('disabled', false).html('<i class="fas fa-user-plus me-1"></i> Tạo và Thêm');
+                });
+            });
+
+            $('#author-list-body').on('change', '.author-role-main', function() {
+                let $thisCheckbox = $(this);
+                let $thisRow = $thisCheckbox.closest('tr');
+
+                if ($thisCheckbox.is(':checked')) {
+                    $thisRow.find('.author-role-member').prop('checked', false);
+                    $('.author-role-main').not($thisCheckbox)
+                        .prop('checked', false)
+                        .prop('disabled', true)
+                        .closest('.form-check').find('label').addClass('text-muted');
+                } else {
+                    $('.author-role-main').prop('disabled', false)
+                        .closest('.form-check').find('label').removeClass('text-muted');
+                    let $memberCheckbox = $thisRow.find('.author-role-member');
+                    if ($memberCheckbox.length > 0) {
+                        $memberCheckbox.prop('checked', true);
+                    }
+                }
+            });
+
+            $('#author-list-body').on('change', '.author-role-member', function() {
+                let $thisCheckbox = $(this);
+                let $thisRow = $thisCheckbox.closest('tr');
+
+                if ($thisCheckbox.is(':checked')) {
+                    let $mainCheckbox = $thisRow.find('.author-role-main');
+                    if ($mainCheckbox.is(':checked')) {
+                        $mainCheckbox.prop('checked', false);
+                         $('.author-role-main').prop('disabled', false)
+                            .closest('.form-check').find('label').removeClass('text-muted');
+                    }
+                } else {
+                    let $mainCheckbox = $thisRow.find('.author-role-main');
+                    if (!$mainCheckbox.is(':checked')) {
+                        alert('Đồng tác giả phải là "Tác giả chính" hoặc "Thành viên".');
+                        $thisCheckbox.prop('checked', true);
+                    }
+                }
+            });
+        });
+    </script>
+}

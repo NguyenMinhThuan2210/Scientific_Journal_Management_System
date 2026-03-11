@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Chọn tài khoản để đặt lại mật khẩu";
+    var danhSachTaiKhoan = ViewBag.DanhSachTaiKhoan as List<TapChiKhoaHoc.Models.TaiKhoan>;
+    string email = ViewBag.Email as string;
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 600px;">
+        <div class="card-body">
+            <h4 class="card-title text-center mb-3">Chọn tài khoản để đặt lại mật khẩu</h4>
+            <p class="text-center text-muted">
+                Có <b>@danhSachTaiKhoan.Count</b> tài khoản liên kết với email <b>@email</b>.
+                Vui lòng chọn tài khoản bạn muốn đặt lại mật khẩu.
+            </p>
+
+            <form asp-action="ChonTaiKhoanQuenMatKhau" method="post">
+                <div class="list-group mb-4">
+                    @foreach (var tk in danhSachTaiKhoan)
+                    {
+                        <label class="list-group-item d-flex align-items-center">
+                            <input type="radio" name="taiKhoanId" value="@tk.TaiKhoanId" class="form-check-input me-2" required />
+                            <div>
+                                <strong>@tk.TenDangNhap</strong><br />
+                                <small class="text-muted">Vai trò: @tk.VaiTro | Trạng thái: @tk.TrangThai</small>
+                            </div>
+                        </label>
+                    }
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-envelope"></i> Gửi mã OTP
+                    </button>
+                </div>
+
+                <div class="text-center mt-3">
+                    <a asp-action="QuenMatKhau" class="text-secondary">
+                        <i class="bi bi-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

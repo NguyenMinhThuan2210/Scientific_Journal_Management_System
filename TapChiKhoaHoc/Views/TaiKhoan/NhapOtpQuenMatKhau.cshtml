@@ -1,0 +1,66 @@
+﻿@{
+    ViewData["Title"] = "Nhập mã OTP";
+}
+
+<div class="login-container">
+    <h2 class="text-center mb-4">Nhập mã OTP</h2>
+    @if (ViewBag.Loi != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Loi</div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    <form method="post" asp-action="XacNhanOtpQuenMatKhau">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label class="form-label">Mã OTP:</label>
+            <input type="text" name="otp" maxlength="6" required class="form-control text-center" placeholder="Nhập mã OTP" />
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Xác nhận</button>
+    </form>
+
+    <div class="text-center mt-3" id="resend-container">
+        <p class="text-muted" id="timer-text">
+            Bạn có thể gửi lại OTP sau: <strong id="timer">05:00</strong>
+        </p>
+        <a asp-action="GuiLaiOtpQuenMatKhau" id="resend-link" class="btn btn-link d-none">
+            Gửi lại mã OTP
+        </a>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            var expireTimeString = '@Html.Raw(ViewBag.ExpireTime)';
+            if (!expireTimeString) return;
+
+            var expireTime = new Date(expireTimeString);
+            var timerText = $("#timer-text");
+            var timerDisplay = $("#timer");
+            var resendLink = $("#resend-link");
+
+            var interval = setInterval(function () {
+                var now = new Date();
+                var secondsRemaining = Math.floor((expireTime - now) / 1000);
+
+                if (secondsRemaining <= 0) {
+                    clearInterval(interval);
+                    timerText.addClass("d-none"); 
+                    resendLink.removeClass("d-none"); 
+                } else {
+                    var minutes = Math.floor(secondsRemaining / 60);
+                    var seconds = secondsRemaining % 60;
+                    timerDisplay.text(
+                        (minutes < 10 ? "0" : "") + minutes + ":" + (seconds < 10 ? "0" : "") + seconds
+                    );
+                }
+            }, 1000);
+        });
+    </script>
+}

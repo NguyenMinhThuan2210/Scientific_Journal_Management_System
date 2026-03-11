@@ -1,0 +1,403 @@
+﻿@using TapChiKhoaHoc.Models
+@inject QlTapchiContext _contextDb
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TapChiKhoaHoc</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TapChiKhoaHoc.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .btn-navi {
+            background-color: rgb(0,122,179);
+            border-color: rgb(0,122,179);
+            color: #fff;
+        }
+
+            .btn-navi:hover {
+                background-color: rgb(0,100,150);
+                border-color: rgb(0,100,150);
+            }
+
+        .nav-pills .nav-link.active {
+            background-color: rgb(0,122,179);
+            color: #fff;
+        }
+
+        .nav-pills .nav-link {
+            color: rgb(0,122,179);
+        }
+
+            .nav-pills .nav-link:hover {
+                color: rgb(0,100,150);
+            }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+            margin-top: 0;
+        }
+
+        .dropdown-menu {
+            margin-top: 0;
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    @{
+        var avatarUrl = User.FindFirst("AvatarUrl")?.Value;
+        var defaultAvatar = "/images/default-avatar.png";
+        string currentUserId = "";
+        if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            string identityName = User.Identity.Name;
+            var userAccount = _contextDb.TaiKhoans.FirstOrDefault(t => t.TenDangNhap == identityName);
+            if (userAccount != null)
+            {
+                currentUserId = userAccount.NguoiDungId;
+            }
+            else
+            {
+                var userProfile = _contextDb.NguoiDungs.FirstOrDefault(n => n.HoTen == identityName);
+                if (userProfile != null)
+                {
+                    currentUserId = userProfile.NguoiDungId;
+                }
+            }
+        }
+    }
+
+    <header style="position: relative; z-index: 9998;">
+        <div class="container-fluid text-white" style="background-color: rgb(0, 44, 65);font-family: 'Times New Roman', Times, serif;">
+            <div class="container" style="position: relative;">
+                <div class="row align-items-center" style="padding: 20px 0;">
+                    <div style="position: absolute; left: 70px; top: 50%; transform: translateY(-50%); z-index: 10;">
+                        <a asp-controller="Home" asp-action="Index">
+                            <img src="~/images/Logo.png" alt="Logo" class="img-fluid" style="height:120px; width:auto;" />
+                        </a>
+                    </div>
+                    <div class="col-12 text-center" style="padding: 20px 0;">
+                        <h2 class="mb-0" style="color:#EECB87">TẠP CHÍ</h2>
+                        <h1 class="mb-0" style="color:#EECB87">KHOA HỌC CÔNG NGHỆ</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar" style="background-color: rgb(0, 122, 179); border-bottom: 3px solid #2a5298;">
+            <div class="container">
+                <div class="d-flex gap-4 me-auto align-items-center">
+                    <a class="text-white nav-link" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" id="quyDinhDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Quy định - Hướng dẫn
+                        </a>
+                        <ul class="dropdown-menu shadow border-0" aria-labelledby="quyDinhDropdown">
+                            <li>
+                                <a class="dropdown-item py-2" asp-controller="Home" asp-action="TheLe">
+                                    Thể lệ bài viết
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item py-2" asp-controller="Home" asp-action="BieuMau">
+                                    Các biểu mẫu
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white" href="#" id="linhVucDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Lĩnh vực
+                        </a>
+                        <ul class="dropdown-menu shadow border-0" aria-labelledby="linhVucDropdown">
+                            <li>
+                                <a class="dropdown-item py-2" asp-controller="BaiBao" asp-action="DanhSachTheoLinhVuc" asp-route-id="lv001">
+                                    Quản lý kinh tế
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item py-2" asp-controller="BaiBao" asp-action="DanhSachTheoLinhVuc" asp-route-id="lv002">
+                                    Khoa học công nghệ
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <a class="text-white nav-link" asp-controller="TapChi" asp-action="DanhSachSo">Các số đã xuất bản</a>
+                    <a class="text-white nav-link" asp-controller="Home" asp-action="LienHe">Liên hệ</a>
+                </div>
+
+                <div class="d-flex gap-4 align-items-center">
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <div class="nav-item dropdown">
+                            <a class="nav-link text-white position-relative" href="#" id="thongBaoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-bell fa-lg"></i>
+                                <span id="lblSoLuongThongBao" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none;">
+                                    0
+                                </span>
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="thongBaoDropdown" style="width: 350px; max-height: 500px; overflow-y: auto;">
+                                <li><h6 class="dropdown-header fw-bold">Thông báo mới</h6></li>
+                                <li><hr class="dropdown-divider"></li>
+
+                                <div id="divDanhSachThongBao">
+                                <li><a class="dropdown-item text-center small text-muted" href="#">Đang tải thông báo...</a></li>
+                        </div>
+
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-center small text-primary fw-bold" asp-controller="ThongBao" asp-action="Index">Xem tất cả</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle text-white d-flex align-items-center gap-2" href="#" id="navbarDropdownUserMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span>Chào, <strong>@User.Identity.Name</strong></span>
+                            <img src="@(string.IsNullOrEmpty(avatarUrl) ? defaultAvatar : avatarUrl)"
+                                 onerror="this.onerror=null;this.src='@defaultAvatar';"
+                                 alt="Avt"
+                                 class="rounded-circle"
+                                 style="width: 32px; height: 32px; object-fit: cover; border: 1px solid #fff;">
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownUserMenu">
+                            <li><div class="px-3 py-2 text-center"><h6 class="mb-0 fw-bold">@User.Identity.Name</h6></div></li>
+                            <li><hr class="dropdown-divider"></li>
+                            @if (User.IsInRole("Tác giả"))
+                            {
+                                <li><a class="dropdown-item" asp-controller="TacGia" asp-action="Index"><i class="fas fa-newspaper fa-fw me-2"></i> Quản lý bài viết</a></li>
+                                <li><a class="dropdown-item" asp-controller="TacGia" asp-action="GuiBai"><i class="fas fa-upload fa-fw me-2"></i> Gửi bài mới</a></li>
+                                <li><a class="dropdown-item" asp-controller="TacGia" asp-action="HoSo"><i class="fas fa-user-edit fa-fw me-2"></i> Hồ sơ cá nhân</a></li>
+                                <li><a class="dropdown-item text-dark" href="#" data-bs-toggle="modal" data-bs-target="#changePasswordModal"><i class="fas fa-key fa-fw me-2"></i> Đổi mật khẩu</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                            }
+                            @if (User.IsInRole("Phản biện"))
+                            {
+                                <li><a class="dropdown-item" asp-controller="PhanBien" asp-action="Index"><i class="fas fa-newspaper fa-fw me-2"></i> Quản lý phản biện</a></li>
+                                <li><a class="dropdown-item" asp-controller="PhanBien" asp-action="HoSo"><i class="fas fa-user-edit fa-fw me-2"></i> Hồ sơ cá nhân</a></li>
+                                <li><a class="dropdown-item text-dark" href="#" data-bs-toggle="modal" data-bs-target="#changePasswordModal"><i class="fas fa-key fa-fw me-2"></i> Đổi mật khẩu</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                            }
+                            <li><a class="dropdown-item text-danger" asp-controller="TaiKhoan" asp-action="DangXuat"><i class="fas fa-sign-out-alt fa-fw me-2"></i> Đăng xuất</a></li>
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    <a class="text-white nav-link" asp-controller="TaiKhoan" asp-action="DangNhap">Đăng nhập</a>
+                    <a class="text-white nav-link" asp-controller="TaiKhoan" asp-action="DangKy">Đăng ký</a>
+                }
+            </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top footer py-4" style="font-family: 'Times New Roman', Times, serif;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center text-md-start mb-3 mb-md-0">
+                    <img src="~/images/Logo.png" alt="Logo" class="img-fluid footer-logo" style="height:120px; width:auto; display: block;padding-left:70px">
+                </div>
+                <div class="col-md-5 text-center text-md-start mb-3 mb-md-0">
+                    <h6 class="text-uppercase fw-bold">Tạp chí khoa học công nghệ MTVH</h6>
+                    <ul class="list-unstyled">
+                        <li><h6>Địa chỉ: Lê Trọng Tấn, Tây Thạnh, Tân Phú, Hồ Chí Minh</h6></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-center text-md-start">
+                    <ul class="list-unstyled">
+                        <li><h6>Tổng biên tập: Nguyễn Thị Mai Hương</h6></li>
+                        <li><h6>Điện thoại: 0123456789</h6></li>
+                        <li><h6>Email: tapchikhoahoc.mtvh@gmail.com</h6></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    @if (User.Identity.IsAuthenticated)
+    {
+        <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true" style="z-index: 9999;">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header text-white" style="background-color: rgb(0, 122, 179);">
+                        <h5 class="modal-title" id="changePasswordModalLabel" style="font-size: 1.1rem;">
+                            <i class="fas fa-key me-2"></i>THAY ĐỔI MẬT KHẨU
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <form id="changePasswordForm">
+                            @Html.AntiForgeryToken() <div id="passwordChangeAlert" class="alert alert-danger d-none"></div>
+                            <div id="passwordChangeAlert" class="alert alert-danger d-none"></div>
+
+                            <div class="mb-3">
+                                <label for="oldPassword" class="form-label">Mật khẩu cũ <span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" id="oldPassword" name="matKhauCu"  required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="newPassword" class="form-label">Mật khẩu mới <span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" id="newPassword" name="matKhauMoi"  required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="confirmPassword" class="form-label">Xác nhận mật khẩu <span class="text-danger">*</span></label>
+                                <input type="password" class="form-control" id="confirmPassword" name="xacNhanMatKhau"  required>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-2 mt-4">
+                                <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">
+                                    Hủy
+                                </button>
+                                <button type="submit" class="btn text-white px-4" style="background-color: rgb(0, 122, 179);">
+                                    <i class="fas fa-save me-1"></i> Lưu thay đổi
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.1/signalr.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            function loadThongBaoTuDB() {
+                @if (User.Identity.IsAuthenticated)
+                {
+                        <text>
+                        $.get("/ThongBao/GetThongBaoHeader", function (data) {
+                            var badge = $('#lblSoLuongThongBao');
+                            if (data.count > 0) {
+                                badge.text(data.count).show();
+                            } else {
+                                badge.hide();
+                            }
+                            var listContainer = $('#divDanhSachThongBao');
+                            listContainer.empty();
+
+                            if (data.list && data.list.length > 0) {
+                                $.each(data.list, function (index, item) {
+                                    var styleTitle = item.daXem ? "" : "fw-bold text-primary";
+                                    var bgItem = item.daXem ? "" : "background-color: #f0f8ff;";
+
+                                    var htmlItem = `
+                                        <li style="${bgItem}">
+                                                <a class="dropdown-item" href="/ThongBao/XemThongBao?id=${item.thongBaoId}">
+                                                <div class="d-flex flex-column">
+                                                    <span class="${styleTitle} small">${item.tieuDe}</span>
+                                                    <span class="small text-muted text-truncate" style="max-width: 250px;">${item.noiDung}</span>
+                                                    <span class="text-muted" style="font-size: 0.7rem;">${item.thoiGian}</span>
+                                                </div>
+                                            </a>
+                                        </li>
+                                        <li><hr class="dropdown-divider m-0"></li>
+                                    `;
+                                    listContainer.append(htmlItem);
+                                });
+                            } else {
+                                listContainer.html('<li><a class="dropdown-item text-center small text-muted" href="#">Không có thông báo mới</a></li>');
+                            }
+                        });
+                        </text>
+                }
+            }
+            loadThongBaoTuDB();
+
+                    $('#changePasswordForm').on('submit', function (e) {
+            e.preventDefault();
+            var alertBox = $('#passwordChangeAlert');
+            var newPass = $('#newPassword').val();
+            var confirmPass = $('#confirmPassword').val();
+            if (newPass !== confirmPass) {
+                alertBox.text("Mật khẩu xác nhận không khớp.")
+                        .removeClass('d-none alert-success').addClass('alert-danger');
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("DoiMatKhau", "TaiKhoan")',
+                type: 'POST',
+                data: $(this).serialize(),
+                success: function (response) {
+                    if (response.success) {
+                        alertBox.text(response.message)
+                                .removeClass('d-none alert-danger').addClass('alert-success');
+
+                        $('#changePasswordForm')[0].reset();
+                        setTimeout(function() {
+                            $('#changePasswordModal').modal('hide');
+                            alertBox.addClass('d-none');
+                        }, 1500);
+                    } else {
+                        alertBox.text(response.message)
+                                .removeClass('d-none alert-success').addClass('alert-danger');
+                    }
+                },
+                error: function (xhr) {
+                    console.log(xhr.responseText);
+                    alertBox.text("Lỗi hệ thống (" + xhr.status + "). Vui lòng tải lại trang.")
+                            .removeClass('d-none alert-success').addClass('alert-danger');
+                }
+            });
+        });
+            $('#changePasswordModal').on('hidden.bs.modal', function () {
+                $('#passwordChangeAlert').addClass('d-none');
+                $('#changePasswordForm')[0].reset();
+            });
+            $('#linhVucDropdown').parent().hover(
+            function() {
+                $(this).find('.dropdown-menu').stop(true, true).fadeIn(200);
+                $(this).find('.dropdown-toggle').addClass('show');
+                $(this).find('.dropdown-menu').addClass('show');
+            },
+            function() {
+                $(this).find('.dropdown-menu').stop(true, true).fadeOut(200);
+                $(this).find('.dropdown-toggle').removeClass('show');
+                $(this).find('.dropdown-menu').removeClass('show');
+            }
+        );
+
+            @if (User.Identity.IsAuthenticated)
+            {
+                    <text>
+                    var connection = new signalR.HubConnectionBuilder().withUrl("/thongbaoHub").build();
+
+                    connection.on("NhanThongBaoServer", function (noiDung) {
+                        loadThongBaoTuDB();
+                    });
+
+                    connection.start().then(function () {
+                        var userId = '@currentUserId'; 
+
+                        if(userId) {
+                            connection.invoke("JoinGroup", userId).catch(function (err) {
+                                console.error(err.toString());
+                            });
+                        }
+                    }).catch(function (err) {
+                        console.error(err.toString());
+                    });
+                    </text>
+            }
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,36 @@
+﻿@{
+    ViewBag.Title = "Quên mật khẩu";
+}
+
+<div class="login-container">
+    <h2 class="text-center mb-4">Quên mật khẩu</h2>
+    <form method="post" asp-action="GuiOtpQuenMatKhau">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label class="form-label">Email đăng ký:</label>
+            <input type="email" name="email" required class="form-control" />
+        </div>
+        <form method="post" asp-action="GuiOtpQuenMatKhau" id="form-quen-mat-khau">
+            <button type="submit" class="btn btn-primary w-100" id="btn-gui-otp">Gửi mã OTP</button>
+        </form>
+    </form>
+
+    @if (ViewBag.Loi != null)
+    {
+        <div class="alert alert-danger mt-3">@ViewBag.Loi</div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $("#form-quen-mat-khau").on("submit", function() {
+                var btn = $("#btn-gui-otp");
+                if ($(this).valid()) {
+                    btn.prop("disabled", true);
+                    btn.text("Đang gửi...");
+                }
+            });
+        });
+    </script>
+}

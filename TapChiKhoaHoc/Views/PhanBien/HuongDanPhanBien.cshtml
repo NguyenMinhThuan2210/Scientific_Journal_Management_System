@@ -1,0 +1,119 @@
+﻿@{
+    ViewData["Title"] = "Hướng dẫn phản biện";
+    Layout = "_Layout";
+}
+
+<div class="container my-4">
+    <div class="row">
+        <div class="col-md-1 mb-3">
+            <div class="sticky-top" style="top: 80px; z-index: 10;">
+                <a asp-action="Index"
+                   class="back-arrow-icon"
+                   title="Quay lại danh sách">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-11">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0">Hướng dẫn dành cho Phản biện viên</h4>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <p>
+                        Tài liệu này cung cấp hướng dẫn chi tiết cho các phản biện viên về quy trình thẩm định bài báo trên hệ thống của tạp chí. Vui lòng thực hiện theo các bước dưới đây sau khi nhận được lời mời/email mời phản biện.
+                    </p>
+
+                    <hr>
+
+                    <h5 class="mt-4">Quy trình phản biện bài báo</h5>
+
+                    <div class="accordion" id="guidelinesAccordion">
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    <strong>Bước 1: Chấp nhận hoặc từ chối lời mời phản biện</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#guidelinesAccordion">
+                                <div class="accordion-body">
+                                    Sau khi đăng nhập vào hệ thống, bạn sẽ thấy yêu cầu phản biện mới. Tại đây, bạn có hai lựa chọn:
+                                    <ul>
+                                        <li><strong>Chấp nhận:</strong> Nếu bạn đồng ý phản biện, hệ thống sẽ chuyển bạn đến các bước tiếp theo của quy trình.</li>
+                                        <li><strong>Từ chối:</strong> Nếu bạn không thể tham gia, hệ thống sẽ tự động gửi thông báo từ chối đến Ban biên tập.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    <strong>Bước 2: Tải bản thảo và biểu mẫu phản biện</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#guidelinesAccordion">
+                                <div class="accordion-body">
+                                    Khi đã chấp nhận, bạn cần tải về các tài liệu sau:
+                                    <ul>
+                                        <li>Bản thảo bài báo.</li>
+                                        <li>Biểu mẫu phản biện theo mẫu của tạp chí.</li>
+                                    </ul>
+                                    Bạn cần điền đầy đủ thông tin và ký tên vào biểu mẫu phản biện trước khi tải lên hệ thống.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    <strong>Bước 3: Nhập nhận xét và tải lên biểu mẫu</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#guidelinesAccordion">
+                                <div class="accordion-body">
+                                    Bạn cần nhập các bình luận, nhận xét chi tiết vào các mục tương ứng trên website và tải lên biểu mẫu phản biện đã điền và có chữ ký.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    <strong>Bước 4: Đưa ra khuyến nghị cuối cùng</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#guidelinesAccordion">
+                                <div class="accordion-body">
+                                    Dựa trên đánh giá của mình, vui lòng chọn một trong các khuyến nghị sau:
+                                    <ul>
+                                        <li><strong>Chấp nhận đăng:</strong> Bài báo có thể đăng không cần chỉnh sửa.</li>
+                                        <li><strong>Yêu cầu chỉnh sửa:</strong> Tác giả cần chỉnh sửa nhỏ theo góp ý.</li>
+                                        <li><strong>Gửi lại để phản biện:</strong> Bài báo cần chỉnh sửa lớn và phải qua vòng phản biện mới.</li>
+                                        <li><strong>Từ chối đăng:</strong> Bài báo có nhiều thiếu sót và không đạt yêu cầu.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    <strong>Bước 5: Gửi phản biện để hoàn tất</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#guidelinesAccordion">
+                                <div class="accordion-body">
+                                    Sau khi hoàn thành các bước trên, hãy nhấn nút <strong>"Gửi kết quả đánh giá"</strong> để gửi kết quả phản biện của bạn đến Ban biên tập. Bạn cũng có thể sử dụng tính năng <strong>"Save for Later"</strong> để lưu lại tiến trình và hoàn thành sau.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

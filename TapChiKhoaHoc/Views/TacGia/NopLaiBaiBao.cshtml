@@ -1,0 +1,181 @@
+﻿@model TapChiKhoaHoc.ViewModels.NopLaiBaiBaoViewModel
+@using TapChiKhoaHoc.Helpers
+@{
+    ViewData["Title"] = "Nộp lại bài báo";
+    Layout = "_Layout";
+}
+<div class="container my-4">
+    <div class="row">
+        <div class="col-lg-1 mb-3">
+            <div class="col-md-1 mb-3">
+                <div class="sticky-top" style="top: 80px; z-index: 10;">
+                    <a asp-controller="tacgia" asp-action="Index"
+                       class="back-arrow-icon"
+                       title="Quay lại trang chủ">
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-11">
+
+            <div class="mb-3">
+                <h4 class="mb-0 fw-bold text-uppercase" style="color: rgb(0, 44, 65);">Chỉnh sửa và Nộp lại bài báo</h4>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.LyDoTuChoi))
+            {
+                <div class="card shadow-sm mb-4 border-0 border-start border-4 border-warning">
+                    <div class="card-body py-3">
+                        <div class="mb-2 border-bottom pb-2">
+                            <h6 class="fw-bold text-uppercase text-secondary mb-0" style="font-size: 0.9rem;">
+                                <i class="fas fa-info-circle me-2"></i>Yêu cầu chỉnh sửa
+                            </h6>
+                        </div>
+                        <div class="ps-1">
+                            <p class="mb-0 text-dark text-justify">@Model.LyDoTuChoi</p>
+                        </div>
+                    </div>
+                </div>
+            }
+            <form asp-action="NopLaiBaiBao" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="BaiBaoId" />
+
+                <input type="hidden" asp-for="OldFileChinhUrl" />
+                <input type="hidden" asp-for="OldFileChinhName" />
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-header bg-light"><h6 class="mb-0 fw-bold">1. Nội dung bài báo</h6></div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label asp-for="TieuDeVn" class="form-label fw-bold">Tên bài báo (VN)</label>
+                                    <input asp-for="TieuDeVn" class="form-control" />
+                                    <span asp-validation-for="TieuDeVn" class="text-danger small"></span>
+                                </div>
+                                <div class="mb-3">
+                                    <label asp-for="TieuDeEn" class="form-label fw-bold">Tên bài báo (EN)</label>
+                                    <input asp-for="TieuDeEn" class="form-control" />
+                                </div>
+                                <div class="mb-3">
+                                    <label asp-for="TomTatVn" class="form-label fw-bold">Tóm tắt (VN)</label>
+                                    <textarea asp-for="TomTatVn" class="form-control" rows="5"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label asp-for="TomTatEn" class="form-label fw-bold">Tóm tắt (EN)</label>
+                                    <textarea asp-for="TomTatEn" class="form-control" rows="5"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label asp-for="TuKhoa" class="form-label fw-bold">Từ khóa</label>
+                                    <textarea asp-for="TuKhoa" class="form-control" rows="2"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label asp-for="TaiLieuThamKhao" class="form-label fw-bold">Tài liệu tham khảo</label>
+                                    <textarea asp-for="TaiLieuThamKhao" class="form-control" rows="4"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-header bg-light">
+                                <h6 class="mb-0 fw-bold">2. Cập nhật Tệp tin</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="alert alert-info small mb-3">
+                                    <i class="fas fa-info-circle me-1"></i> Nếu bạn không tải file mới lên, hệ thống sẽ <strong>giữ nguyên</strong> file cũ.
+                                </div>
+
+                                <div class="mb-3 p-2 border rounded bg-light">
+                                    <label class="form-label fw-bold small mb-1" asp-for="FileChinhMoi">
+                                        <i class="fas fa-file-word text-primary me-1"></i> Tệp bài báo chính
+                                    </label>
+
+                                    @if (!string.IsNullOrEmpty(Model.OldFileChinhUrl))
+                                    {
+                                        <div class="mb-2 small">
+                                            <span class="text-muted">Hiện tại:</span>
+                                            <a href="@CloudinaryHelper.GetDownloadUrl(Model.OldFileChinhUrl, Model.OldFileChinhName)"
+                                               class="text-decoration-none fw-bold text-truncate d-inline-block align-bottom"
+                                               style="max-width: 200px;"
+                                               title="Bấm để tải về file cũ">
+                                                @Model.OldFileChinhName
+                                            </a>
+                                        </div>
+                                    }
+
+                                    <input asp-for="FileChinhMoi" class="form-control form-control-sm" type="file" accept=".doc,.docx,.pdf" />
+                                    <span asp-validation-for="FileChinhMoi" class="text-danger small"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small mb-1" asp-for="FilePhuLucMoi">
+                                        <i class="fas fa-file-archive text-muted me-1"></i> Tệp phụ lục
+                                    </label>
+
+                                    @if (!string.IsNullOrEmpty(Model.OldFilePhuLucUrl))
+                                    {
+                                        <div class="mb-2 small">
+                                            <span class="text-muted">Hiện tại:</span>
+                                            <a href="@CloudinaryHelper.GetDownloadUrl(Model.OldFilePhuLucUrl, Model.OldFilePhuLucName)"
+                                               class="text-decoration-none"
+                                               title="Bấm để tải về file cũ">
+                                                @Model.OldFilePhuLucName
+                                            </a>
+                                        </div>
+                                    }
+
+                                    <input asp-for="FilePhuLucMoi" class="form-control form-control-sm" type="file" />
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small mb-1" asp-for="FileCamKetMoi">
+                                        <i class="fas fa-file-signature text-muted me-1"></i> Tệp cam kết
+                                    </label>
+                                    @if (!string.IsNullOrEmpty(Model.OldFileCamKetUrl))
+                                    {
+                                        <div class="mb-2 small">
+                                            <span class="text-muted">Hiện tại:</span>
+                                            <a href="@CloudinaryHelper.GetDownloadUrl(Model.OldFileCamKetUrl, "FileCamKetCu.pdf")"
+                                               class="text-decoration-none"
+                                               title="Bấm để tải về file cũ">
+                                                File cam kết cũ
+                                            </a>
+                                        </div>
+                                    }
+                                    <input asp-for="FileCamKetMoi" class="form-control form-control-sm" type="file" />
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small mb-1" asp-for="FileHinhAnhMoi">
+                                        <i class="fas fa-file-image text-muted me-1"></i> Tệp hình ảnh
+                                    </label>
+                                    @if (Model.OldFileHinhAnhCount > 0)
+                                    {
+                                        <div class="mb-2 small text-muted">
+                                            <i class="fas fa-check-circle text-success"></i> Đang có @Model.OldFileHinhAnhCount tệp hình ảnh cũ.
+                                        </div>
+                                    }
+                                    <input asp-for="FileHinhAnhMoi" class="form-control form-control-sm" type="file" multiple />
+                                </div>
+
+                                <hr />
+                                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
+                                    <i class="fas fa-paper-plane me-1"></i> Gửi lại bài
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,87 @@
+﻿@model TapChiKhoaHoc.ViewModels.DanhSachSoViewModel
+
+@{
+    ViewData["Title"] = "Thư viện số tạp chí";
+}
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+<div class="container my-5" style="min-height: 80vh;">
+    <div class="row">
+        <div class="col-md-1 mb-3">
+            <div class="sticky-top" style="top: 80px; z-index: 10;">
+                <a asp-controller="Home" asp-action="Index"
+                   class="back-arrow-icon"
+                   title="Quay lại trang chủ">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-11">
+
+            <div class="pb-3 mb-4 border-bottom">
+                <h2 class="display-5 fw-bold mt-2 mb-2" style="color: #0a3d5c;">
+                    Danh sách các số đã xuất bản
+                </h2>
+
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <span class="d-flex align-items-center me-2 text-muted small text-uppercase fw-bold">
+                        <i class="fas fa-filter me-1"></i> Lọc:
+                    </span>
+                    <a href="@Url.Action("DanhSachSo", "TapChi")"
+                       class="btn btn-sm rounded-pill px-3 py-1 fw-bold transition-btn @(Model.NamDangChon == null ? "btn-navy text-white" : "btn-light text-muted border")">
+                        Tất cả
+                    </a>
+
+                    @foreach (var nam in Model.DanhSachNam)
+                    {
+                        <a href="@Url.Action("DanhSachSo", "TapChi", new { nam = nam })"
+                           class="btn btn-sm rounded-pill px-3 py-1 fw-bold transition-btn @(Model.NamDangChon == nam ? "btn-navy text-white" : "btn-light text-muted border")">
+                            Năm @nam
+                        </a>
+                    }
+                </div>
+            </div>
+
+            <div class="row g-4">
+                @if (Model.DanhSachSo != null && Model.DanhSachSo.Any())
+                {
+                    foreach (var so in Model.DanhSachSo)
+                    {
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="card h-100 border-0 shadow-sm issue-card">
+                                <div class="bg-image hover-overlay text-center bg-light">
+                                    <a href="@Url.Action("ChiTietSo", "TapChi", new { id = so.SoId })">
+                                        <img src="@(string.IsNullOrEmpty(so.AnhBiaUrl) ? "https://via.placeholder.com/300x400?text=No+Image" : so.AnhBiaUrl)"
+                                             class="img-fluid"
+                                             alt="Số tạp chí @so.SoPhatHanh"
+                                             style="height: 200px; object-fit: contain; width: 100%;" />
+                                    </a>
+                                </div>
+                                <div class="card-body p-3">
+                                    <h6 class="card-title mb-2 fw-bold">
+                                        Số @so.SoPhatHanh (@(so.NgayXuatBan.HasValue? so.NgayXuatBan.Value.ToString("MM.yyyy") : "N/A"))
+                                    </h6>
+                                    <a href="@Url.Action("ChiTietSo", "TapChi", new { id = so.SoId })" class="btn btn-outline-primary btn-sm w-100">
+                                        <i class="fas fa-eye me-1"></i> Xem số này
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12 py-5 text-center">
+                        <div class="text-muted opacity-50 mb-3">
+                            <i class="fas fa-book-open fa-3x"></i>
+                        </div>
+                        <p class="text-secondary">Chưa có số tạp chí nào được tìm thấy cho lựa chọn này.</p>
+                        <a href="@Url.Action("DanhSachSo", "TapChi")" class="btn btn-link text-decoration-none">Xem tất cả các năm</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

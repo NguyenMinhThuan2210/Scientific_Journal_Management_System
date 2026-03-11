@@ -1,0 +1,298 @@
+﻿@model TapChiKhoaHoc.ViewModels.ChiTietPhanBienViewModel
+@using TapChiKhoaHoc.Helpers
+@{
+    ViewData["Title"] = "Chi tiết Phản biện Bài báo";
+    Layout = "_Layout";
+}
+
+<div class="container my-4" style="font-size: 0.9rem;">
+
+    <div class="row">
+        <div class="col-md-1 mb-3">
+            <div class="sticky-top" style="top: 80px; z-index: 10;">
+                <a asp-controller="PhanBien" asp-action="Index"
+                   class="back-arrow-icon"
+                   title="Quay lại trang chủ">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-11">
+
+            <form asp-action="ChiTietPhanBien" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="BaiBaoId" />
+                @Html.AntiForgeryToken()
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0 fw-bold text-uppercase">Thông tin bài báo</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 border-end">
+                                <table class="table table-sm table-borderless">
+                                    <tr>
+                                        <td style="width: 140px;" class="fw-bold text-secondary">Mã bài báo:</td>
+                                        <td class="fw-bold text-dark">@Model.BaiBaoId</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold text-secondary">Lĩnh vực:</td>
+                                        <td class="text-dark">@Model.LinhVuc</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold text-secondary">Hạn phản biện:</td>
+                                        <td class="fw-bold text-danger">
+                                            <i class="fas fa-clock me-1"></i>@Model.HanPhanBien.ToString("dd/MM/yyyy")
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div class="col-md-8">
+                                <div class="mb-3">
+                                    <label class="fw-bold text-secondary mb-1">Tiêu đề:</label>
+                                    <p class="fw-bold text-dark mb-1 text-uppercase">@Model.TieuDeVN</p>
+                                    <p class="fst-italic text-muted small">@Model.TieuDeEN</p>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="fw-bold text-secondary mb-1">Tóm tắt (VN):</label>
+                                    <p class="text-dark mb-0 text-justify">@Model.TomTatVN</p>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="fw-bold text-secondary mb-1">Từ khóa:</label>
+                                    <p class="fst-italic mb-0 text-dark">@Model.TuKhoa</p>
+                                </div>
+                            </div>
+                        </div>
+                        <hr class="my-3">
+                        <div>
+                            <label class="fw-bold text-secondary mb-1">Tài liệu tham khảo:</label>
+                            <div class="text-dark" style="white-space: pre-wrap; font-size: 0.9rem;">@Model.TaiLieuThamKhao</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0">Tệp tin đính kèm (Tác giả gửi)</h6>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Loại tệp</th>
+                                    <th>Tên tệp tin</th>
+                                    <th class="text-center" style="width: 150px;">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.DanhSachTapTin != null && Model.DanhSachTapTin.Any())
+                                {
+                                    @foreach (var file in Model.DanhSachTapTin)
+                                    {
+                                        <tr>
+                                            <td>
+                                                @if (file.LoaiTapTin == "Chính")
+                                                {
+                                                    <span class="badge bg-primary">@file.LoaiTapTin</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-info text-dark">@file.LoaiTapTin</span>
+                                                }
+                                            </td>
+                                            <td class="text-truncate" style="max-width: 300px;" title="@file.TenFile">@file.TenFile</td>
+                                            <td class="text-center">
+                                                <a href="@CloudinaryHelper.GetDownloadUrl(file.FileUrl, file.TenFile)
+                                                   class="btn btn-sm btn-success shadow-sm fw-bold"
+                                                   title="Tải về máy">
+                                                    <i class="fas fa-download me-1"></i> Tải xuống
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr><td colspan="3" class="text-center text-muted py-3">Không có tệp tin nào.</td></tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                @if (Model.TienDoPhanBien == "Chờ xác nhận")
+                {
+                    <div class="card shadow-sm mb-4 border-0">
+                        <div class="card-header border-bottom" style="background-color: #dee2e6;">
+                            <h6 class="mb-0 fw-bold text-dark">
+                                <i class="fas fa-bell me-2 text-secondary"></i> Xác nhận lời mời phản biện
+                            </h6>
+                        </div>
+
+                        <div class="card-body text-center py-4">
+                            <p class="mb-4 text-muted">
+                                Ban biên tập trân trọng mời bạn tham gia phản biện bài báo này. <br>
+                                Vui lòng xác nhận sự tham gia của bạn:
+                            </p>
+
+                            <div class="d-flex justify-content-center gap-3">
+                                <button type="button" class="btn btn-outline-secondary px-4" data-bs-toggle="modal" data-bs-target="#tuChoiModal">
+                                    Từ chối
+                                </button>
+                                <button type="submit" class="btn btn-success px-4 fw-bold" asp-action="NhanLoiPhanBien" asp-route-id="@Model.BaiBaoId">
+                                    <i class="fas fa-check me-2"></i> Chấp nhận
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                @if (Model.TienDoPhanBien != "Chờ xác nhận" && Model.TienDoPhanBien != "Từ chối phản biện")
+                {
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0 text-dark"><i class="fas fa-pen-nib me-2"></i> Kết quả đánh giá</h5>
+                        </div>
+                        <div class="card-body">
+                            <fieldset disabled="@Model.IsReadOnly">
+                                <div class="mb-4 border-bottom pb-3">
+                                    <label class="form-label fw-bold text-dark mb-2">1. Khuyến nghị xử lý:</label>
+                                    <div class="row ms-2 text-dark">
+                                        <div class="col-md-6">
+                                            <div class="form-check mb-2">
+                                                <input type="radio" asp-for="KhuyenNghi" value="Được đăng" class="form-check-input" id="radDuocDang" />
+                                                <label class="form-check-label" for="radDuocDang">Được đăng</label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                <input type="radio" asp-for="KhuyenNghi" value="Sửa lại để có thể đăng" class="form-check-input" id="radSuaLaiDang" />
+                                                <label class="form-check-label" for="radSuaLaiDang">Sửa lại để có thể đăng</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check mb-2">
+                                                <input type="radio" asp-for="KhuyenNghi" value="Sửa lại và không cần gửi phản biện" class="form-check-input" id="radSuaKhongGuiLai" />
+                                                <label class="form-check-label" for="radSuaKhongGuiLai">Sửa lại (không cần gửi lại)</label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                <input type="radio" asp-for="KhuyenNghi" value="Không được đăng" class="form-check-input" id="radKhongDuocDang" />
+                                                <label class="form-check-label" for="radKhongDuocDang">Không được đăng</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span asp-validation-for="KhuyenNghi" class="text-danger small d-block mt-2 ms-2"></span>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label asp-for="NhanXet" class="form-label fw-bold text-dark">2. Nhận xét, góp ý chi tiết <span class="text-danger">*</span></label>
+                                    <textarea asp-for="NhanXet" class="form-control" rows="8" placeholder="Nhập nhận xét chi tiết..." disabled="@Model.IsReadOnly"></textarea>
+                                    <span asp-validation-for="NhanXet" class="text-danger small"></span>
+                                </div>
+
+                                <div class="mb-3" id="divFileUpload">
+                                    <label asp-for="TepTinDinhKem" class="form-label fw-bold text-dark">3. Tệp đính kèm (Word/PDF)</label>
+
+                                    @if (!Model.IsReadOnly)
+                                    {
+                                        <div class="form-text text-muted mb-2 small">
+                                            <i class="fas fa-info-circle"></i> Bắt buộc tải file nhận xét chi tiết nếu chọn "Từ chối" hoặc "Sửa lại".
+                                        </div>
+                                        <input asp-for="TepTinDinhKem" class="form-control">
+                                        <span asp-validation-for="TepTinDinhKem" class="text-danger small"></span>
+                                    }
+                                    else
+                                    {
+                                        @if (!string.IsNullOrEmpty(Model.FileGopYUrl))
+                                        {
+                                            <div class="mt-2 p-3 border rounded d-flex justify-content-between align-items-center bg-white">
+
+                                                <div class="text-dark fw-bold">
+                                                    <i class="fas fa-check-circle text-success me-2"></i> Đã gửi file nhận xét
+                                                </div>
+
+                                                <a href="@Model.FileGopYUrl" class="text-success text-decoration-none fw-bold" target="_blank">
+                                                    <i class="fas fa-download me-1"></i> Tải về xem lại
+                                                </a>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="mt-2 p-3 border rounded bg-light text-muted fst-italic">
+                                                <i class="fas fa-info-circle me-2"></i> Không có file đính kèm.
+                                            </div>
+                                        }
+                                    }
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <div class="d-flex justify-content-end">
+                                @if (!Model.IsReadOnly)
+                                {
+                                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                                        <i class="fas fa-paper-plane me-2"></i> Gửi kết quả
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="button" class="btn btn-secondary btn-lg px-5" disabled>
+                                        <i class="fas fa-check-circle me-2"></i> Đã gửi kết quả
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="tuChoiModal" tabindex="-1" aria-labelledby="tuChoiModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <form asp-action="TuChoiPhanBien" asp-route-id="@Model.BaiBaoId" method="post">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tuChoiModalLabel">Xác nhận Từ chối Phản biện</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label for="lyDoTuChoiInput" class="form-label">Vui lòng cho biết lý do từ chối (bắt buộc):</label>
+                        <textarea class="form-control" id="lyDoTuChoiInput" name="lyDoTuChoi" rows="4" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-times me-2"></i> Xác nhận Từ chối
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function() {
+            function toggleFileSection() {
+                var selectedValue = $('input[name="KhuyenNghi"]:checked').val();
+                var fileDiv = $('#divFileUpload');
+                if (selectedValue === "Được đăng") {
+                    fileDiv.slideUp();
+                } else {
+                    fileDiv.slideDown();
+                }
+            }
+            toggleFileSection();
+            $('input[name="KhuyenNghi"]').on('change', function() {
+                toggleFileSection();
+            });
+        });
+    </script>
+}

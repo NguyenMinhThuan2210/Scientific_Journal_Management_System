@@ -1,0 +1,195 @@
+﻿@model TapChiKhoaHoc.ViewModels.HoSoTacGiaViewModel
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+}
+<div class="container my-4">
+    <div class="row">
+        <div class="col-md-1 mb-3">
+            <div class="sticky-top" style="top: 80px; z-index: 10;">
+                <a asp-controller="Tacgia" asp-action="Index"
+                   class="back-arrow-icon"
+                   title="Quay lại trang chủ">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-11">
+            <form asp-action="HoSo" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="NguoiDungId" />
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="mb-0">Hồ sơ cá nhân</h4>
+                    <div>
+                        <button type="submit" class="btn btn-navi">
+                            <i class="fas fa-save me-1"></i> Lưu thay đổi
+                        </button>
+                    </div>
+                </div>
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @TempData["SuccessMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @TempData["ErrorMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row">
+                    <div class="col-md-3 mb-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-header" style="background-color: #f8f9fa;">
+                                <h6 class="mb-0">Ảnh đại diện</h6>
+                            </div>
+                            <div class="card-body text-center d-flex flex-column justify-content-center align-items-center">
+                                <img id="avatarPreview"
+                                     src="@(string.IsNullOrEmpty(Model.AnhDaiDienUrl) ? "/images/default-avatar.png" : Model.AnhDaiDienUrl)"
+                                     alt="Ảnh đại diện"
+                                     class="img-thumbnail rounded-circle mb-2"
+                                     style="width: 200px; height: 200px; object-fit: cover; border: 4px solid #dee2e6; cursor: pointer;"
+                                     title="Nhấp để thay đổi ảnh đại diện">
+
+                                <p class="form-text text-muted">Nhấp vào ảnh để thay đổi</p>
+
+                                <div class="mb-3" style="display: none;">
+                                    <label asp-for="AnhDaiDienMoi" class="form-label"></label>
+                                    <input asp-for="AnhDaiDienMoi" type="file" class="form-control form-control-sm"
+                                           id="fileUploadInput" onchange="previewImage(event)" accept="image/*">
+                                </div>
+                                <span asp-validation-for="AnhDaiDienMoi" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-9 mb-4">
+                        <div class="card shadow-sm">
+                            <div class="card-header" style="background-color: #f8f9fa;">
+                                <ul class="nav nav-pills card-header-pills" id="profileTab" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="basic-info-tab" data-bs-toggle="tab" data-bs-target="#basic-info" type="button" role="tab" aria-controls="basic-info" aria-selected="true">
+                                            Thông tin cơ bản
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="pro-info-tab" data-bs-toggle="tab" data-bs-target="#pro-info" type="button" role="tab" aria-controls="pro-info" aria-selected="false">
+                                            Thông tin chuyên môn
+                                        </button>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="tab-content" id="profileTabContent">
+
+                                    <div class="tab-pane fade show active" id="basic-info" role="tabpanel" aria-labelledby="basic-info-tab">
+                                        <h6 class="mb-3" style="color: rgb(0,122,179);">Thông tin liên hệ & cá nhân</h6>
+                                        <div class="mb-3">
+                                            <label asp-for="HoTen" class="form-label"></label>:
+                                            <input asp-for="HoTen" class="form-control" />
+                                            <span asp-validation-for="HoTen" class="text-danger"></span>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label asp-for="Email" class="form-label"></label>:
+                                            <input asp-for="Email" class="form-control" readonly style="background-color: #e9ecef;" />
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label asp-for="SoDienThoai" class="form-label"></label>
+                                                <input asp-for="SoDienThoai" class="form-control" />
+                                                <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label asp-for="NgaySinh" class="form-label"></label>
+                                                <input asp-for="NgaySinh" type="date" class="form-control"
+                                                       value="@(Model.NgaySinh.HasValue? Model.NgaySinh.Value.ToString("yyyy-MM-dd") : "")" />
+                                                <span asp-validation-for="NgaySinh" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label asp-for="GioiTinh" class="form-label"></label>:
+                                            <select asp-for="GioiTinh" class="form-select">
+                                                <option value="">-- Chọn giới tính --</option>
+                                                <option value="Nam">Nam</option>
+                                                <option value="Nữ">Nữ</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label asp-for="DiaChi" class="form-label"></label>:
+                                            <input asp-for="DiaChi" class="form-control" />
+                                        </div>
+                                    </div>
+
+                                    <div class="tab-pane fade" id="pro-info" role="tabpanel" aria-labelledby="pro-info-tab">
+                                        <h6 class="mb-3" style="color: rgb(0,122,179);">Thông tin học vị & công tác</h6>
+                                        <div class="mb-3">
+                                            <label asp-for="HocVi" class="form-label"></label>:
+                                            <input asp-for="HocVi" class="form-control" placeholder="Ví dụ: Thạc sĩ, Tiến sĩ..." />
+                                        </div>
+                                        <div class="mb-3">
+                                            <label asp-for="LinhVucId" class="form-label">Lĩnh vực chuyên môn :<span class="text-danger">*</span></label>
+
+                                            <select asp-for="LinhVucId" asp-items="@Model.DanhSachLinhVuc" class="form-select" disabled>
+                                                <option value="">-- Chọn lĩnh vực --</option>
+                                            </select>
+
+                                            <input type="hidden" asp-for="LinhVucId" />
+
+                                            <span asp-validation-for="LinhVucId" class="text-danger"></span>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label asp-for="CoQuan" class="form-label"></label>:
+                                            <input asp-for="CoQuan" class="form-control" placeholder="Ví dụ: Đại học CNTT" />
+                                        </div>
+                                        <div class="mb-3">
+                                            <label asp-for="ORCID" class="form-label"></label>:
+                                            <input asp-for="ORCID" class="form-control" placeholder="Ví dụ: 0000-0002-1825-0097" />
+                                        </div>
+                                        <div class="mb-3">
+                                            <label asp-for="TieuSu" class="form-label"></label>:
+                                            <textarea asp-for="TieuSu" class="form-control" rows="5" placeholder="Giới thiệu ngắn về bản thân, lĩnh vực nghiên cứu..."></textarea>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        function previewImage(event) {
+            var reader = new FileReader();
+            reader.onload = function(){
+                var output = document.getElementById('avatarPreview');
+                output.src = reader.result;
+            };
+            if (event.target.files[0]) {
+                 reader.readAsDataURL(event.target.files[0]);
+            }
+        };
+        $(document).ready(function() {
+            $("#avatarPreview").on('click', function() {
+                $("#fileUploadInput").click();
+            });
+        });
+    </script>
+}

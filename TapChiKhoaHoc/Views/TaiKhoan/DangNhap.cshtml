@@ -1,0 +1,53 @@
+﻿@model TapChiKhoaHoc.ViewModels.DangNhapViewModel
+@{
+    Layout = "_Layout";
+}
+<div class="login-container">
+    <h4 class="mb-3 login-heading">ĐĂNG NHẬP</h4>
+    @if (TempData["ThongBao"] != null)
+    {
+        <div class="alert alert-success mt-3">@TempData["ThongBao"]</div>
+    }
+    @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+    {
+        <div class="alert alert-danger text-center p-2 small">
+            <ul class="mb-0 list-unstyled">
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+    <form asp-action="DangNhap" asp-controller="TaiKhoan" method="post">
+        @Html.AntiForgeryToken()
+        <div class="mb-4">
+            <label class="form-label" for="TenDangNhap">Tên đăng nhập</label>
+            <input asp-for="TenDangNhap" class="form-control" />
+            <span asp-validation-for="TenDangNhap" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-2">
+            <label class="form-label" for="MatKhau">Mật khẩu</label>
+            <input asp-for="MatKhau" class="form-control" type="password" />
+            <span asp-validation-for="MatKhau" class="text-danger small"></span>
+        </div>
+
+        <div class="text-left mb-3">
+            <a asp-controller="TaiKhoan" asp-action="QuenMatKhau">Quên mật khẩu?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+
+        <div class="text-center mt-3">
+            <p>
+                Bạn chưa có tài khoản?
+                <a asp-controller="TaiKhoan" asp-action="DangKy">Đăng ký</a>
+            </p>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

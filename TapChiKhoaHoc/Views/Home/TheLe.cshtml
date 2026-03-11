@@ -1,0 +1,473 @@
+﻿@{
+    ViewData["Title"] = "Thể lệ bài viết";
+    Layout = "_Layout";
+}
+
+<div class="container my-4">
+    <div class="row">
+        <div class="col-md-1 mb-3">
+            <div class="sticky-top" style="top: 80px; z-index: 10;">
+                <a asp-controller="Home" asp-action="Index"
+                   class="back-arrow-icon"
+                   title="Quay lại trang chủ">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-11">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0 text-uppercase fw-bold text-dark">Thể lệ bài viết</h4>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <p>
+                        Dưới đây là các quy định chi tiết về thể lệ bài viết gửi đăng. Tác giả vui lòng đọc kỹ các mục dưới đây để đảm bảo bài báo tuân thủ đúng quy chuẩn của Tạp chí.
+                    </p>
+
+                    <hr>
+
+                    <div class="accordion" id="rulesAccordion" style="font-family: 'Times New Roman', Times, serif; font-size: 1.1rem;">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    <strong>I. Quy định chung</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#rulesAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Bài báo gửi đăng Tạp chí là công trình mới, có giá trị khoa học và thực tiễn, chưa gửi đăng ở một ấn phẩm thông tin nào khác.</li>
+                                        <li>Tất cả các dữ liệu trình bày trong bài viết phải được trích dẫn nguồn.</li>
+                                        <li>Bài báo được viết bằng tiếng Việt và tiếng Anh. Phần tóm tắt được viết bằng cả tiếng Việt và tiếng Anh.</li>
+                                        <li>Độ dài của bài báo được khuyến khích từ <strong>4.500 – 5.500 từ</strong> (không bao gồm tóm tắt, tài liệu tham khảo và phụ lục đính kèm).</li>
+                                        <li>Có tỷ lệ đạo văn dưới <strong>20%</strong> (đối với công trình là tiếng Việt) và <strong>5%</strong> (đối với công trình là tiếng Anh).</li>
+                                        <li>
+                                            <strong>Quy định về định dạng bài báo:</strong>
+                                            <ul class="dashed-list mt-2">
+                                                <li>Căn lề: 2.5 cm đối với lề trên, dưới, trái, phải.</li>
+                                                <li>Cỡ chữ: 12 và font chữ: Times New Roman.</li>
+                                                <li>Khoảng cách giữa các dòng (line spacing): Đơn (single) cho toàn bộ bài báo.</li>
+                                                <li>Căn hàng: Căn đều hai bên.</li>
+                                                <li>Khoảng cách các đoạn: Above paragraph: 3 pt; below paragraph: 3 pt.</li>
+                                                <li>Khi bắt đầu một đoạn văn, lề trái lùi vào 0,75 cm.</li>
+                                                <li>Đánh số trang: Số trang được đánh ở giữa trang, bên dưới của bài báo.</li>
+                                            </ul>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    <strong>II. Địa chỉ nhận bài</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#rulesAccordion">
+                                <div class="accordion-body">
+                                    <p>Nộp trực tuyến theo địa chỉ trang web</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    <strong>III. Quy định trong bài báo</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#rulesAccordion">
+                                <div class="accordion-body">
+                                    <h5 class="fw-bold mt-2">1. Thông tin chung</h5>
+                                    <ul>
+                                        <li>Là những thông tin chung về tác giả / nhóm tác giả và về bài báo khoa học (đính kèm Mẫu 02: Thông tin tác giả).</li>
+                                        <li>Có tỷ lệ đạo văn dưới 20% (đối với công trình là tiếng Việt) và 5% (đối với công trình là tiếng Anh).</li>
+                                    </ul>
+
+                                    <h5 class="fw-bold mt-3">2. Thành phần bài báo</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered align-middle mt-2">
+                                            <thead class="table-success text-center fw-bold" style="background-color: #d1e7dd;">
+                                                <tr>
+                                                    <th width="5%">Stt</th>
+                                                    <th width="25%">Nội dung</th>
+                                                    <th>Diễn giải</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-center">1</td>
+                                                    <td class="fw-bold">Tên bài báo (Title)</td>
+                                                    <td>
+                                                        - Trình bày bằng tiếng Việt và tiếng Anh.<br>
+                                                        - Tựa tiếng Việt: viết hoa, in đậm.<br>
+                                                        - Tựa tiếng Anh: Viết hoa chữ đầu tiên, danh từ riêng, chữ sau dấu gạch ngang hoặc dấu hai chấm.<br>
+                                                        - Ngắn gọn, rõ ràng, đầy đủ thông tin, mô tả nội dung nghiên cứu.<br>
+                                                        - Tên khoa học được viết in nghiêng.<br>
+                                                        - Tránh dùng từ viết tắt.
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-center">2</td>
+                                                    <td class="fw-bold">Thông tin tác giả</td>
+                                                    <td>
+                                                        Liệt kê đầy đủ bao gồm các thông tin:<br>
+                                                        - Họ tên tác giả<br>
+                                                        - Đơn vị công tác<br>
+                                                        <em>Lưu ý: Tác giả chính sẽ là tác giả đứng đầu bài viết.</em>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-center">3</td>
+                                                    <td class="fw-bold">Tóm tắt bài báo (Abstract)</td>
+                                                    <td>
+                                                        - Trình bày bằng tiếng Việt và tiếng Anh, in nghiêng, tối đa 200 từ.<br>
+                                                        - Trình bày ngắn gọn mục đích nghiên cứu, phương pháp sử dụng, kết quả chính, kết luận và ý nghĩa.<br>
+                                                        - Nếu dùng từ viết tắt (lặp lại ít nhất hai lần), thì giới thiệu từ viết đầy đủ ở lần đầu tiên.<br>
+                                                        - Không trích dẫn tài liệu tham khảo trong phần Tóm tắt.
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-center">4</td>
+                                                    <td class="fw-bold">Từ Khóa (Keywords)</td>
+                                                    <td>
+                                                        - Trình bày bằng tiếng Việt và tiếng Anh.<br>
+                                                        - Cung cấp 4-6 từ khóa.<br>
+                                                        - Tránh từ chung chung và cụm từ bao hàm nhiều khái niệm.<br>
+                                                        - Viết in nghiêng, cách nhau bằng dấu phẩy.<br>
+                                                        - Sắp xếp theo thứ tự bảng chữ cái.
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-center">5</td>
+                                                    <td class="fw-bold">Giới thiệu hoặc Đặt vấn đề (Introduction)</td>
+                                                    <td>
+                                                        Tổng quan vấn đề nghiên cứu; sự cần thiết của vấn đề nghiên cứu; chỉ ra tính mới của nghiên cứu, mục tiêu nghiên cứu (không liệt kê như Báo cáo khoa học).<br>
+                                                        Nội dung chính mà bài viết sẽ tập trung giải quyết.<br>
+                                                        - Tránh trình bày dài dòng, chi tiết hoặc chỉ liệt kê, tóm tắt những nghiên cứu trước.
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-center">6</td>
+                                                    <td class="fw-bold">Tổng quan nghiên cứu... (Methods)</td>
+                                                    <td>
+                                                        Trình bày rõ tổng quan nghiên cứu và cơ sở lý thuyết liên quan;<br>
+                                                        Khung lý thuyết hoặc khung phân tích sử dụng trong bài viết;<br>
+                                                        Tác giả có thể lựa chọn phương pháp nghiên cứu định tính hoặc định lượng...
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-center">7</td>
+                                                    <td class="fw-bold">Kết quả và thảo luận (Results and discussion)</td>
+                                                    <td>
+                                                        - Trình bày những kết quả/phát hiện qua nghiên cứu, trả lời được câu hỏi nghiên cứu.<br>
+                                                        - Nên trình bày những kết quả quan trọng, đồng thời trình bày theo thứ tự hợp lý.<br>
+                                                        - Diễn giải ngắn gọn, rõ ràng, mạch lạc...<br>
+                                                        - Thảo luận, giải thích, so sánh với kết quả của các nghiên cứu trước.<br>
+                                                        - Nêu những hạn chế của nghiên cứu.
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-center">8</td>
+                                                    <td class="fw-bold">Kết luận/khuyến nghị (Conclusions...)</td>
+                                                    <td>
+                                                        - Kết luận phải rõ ràng, cô đọng trên cơ sở kết quả của nghiên cứu.<br>
+                                                        - Nêu ý nghĩa của nghiên cứu, đề xuất hướng nghiên cứu tiếp theo.<br>
+                                                        - Không lặp lại kết quả nghiên cứu.
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-center">9</td>
+                                                    <td class="fw-bold">Lời cảm ơn</td>
+                                                    <td>
+                                                        - Cảm ơn các cơ quan, cá nhân đã tài trợ nghiên cứu...<br>
+                                                        - Tên các cá nhân, tổ chức phải được viết đầy đủ.
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-center">10</td>
+                                                    <td class="fw-bold">Từ viết tắt</td>
+                                                    <td>
+                                                        - Chỉ sử dụng từ viết tắt khi từ được lặp lại ít nhất 3 lần trong bài.<br>
+                                                        - Từ viết tắt cần được giới thiệu ở lần xuất hiện đầu tiên...
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-center">11</td>
+                                                    <td class="fw-bold">Tài liệu tham khảo (Reference)</td>
+                                                    <td>
+                                                        Tác giả chỉ liệt kê các tài liệu đã trích dẫn trong bài viết. Các hình thức trích dẫn... quy định tại mục 5.
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <p class="fst-italic mt-2">
+                                        Trên đây là các <strong>thành phần</strong> và <strong>cách trình bày chuẩn</strong> của một bài báo khoa học. Bài viết gửi đăng tạp chí <strong>bắt buộc</strong> phải có các thành phần như trên (riêng thành phần 2.10 không bắt buộc).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    <strong>IV. Quy chuẩn kỹ thuật trình bày</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#rulesAccordion">
+                                <div class="accordion-body">
+                                    <h5 class="fw-bold mt-2">a. Đánh số đề mục</h5>
+                                    <ul>
+                                        <li><strong>Cấp 1 (1., 2., 3., …):</strong> tiêu đề được viết thường, chỉ in hoa chữ cái đầu tiên, in đậm;</li>
+                                        <li><strong>Cấp 2 (1.1, 1.2., 2.3., ...):</strong> tiêu đề được viết thường, chỉ in hoa chữ cái đầu tiên, in đậm, in nghiêng;</li>
+                                        <li><strong>Cấp 3 (1.1.1, 1.1.2., 2.1.1., …):</strong> tiêu đề được viết thường, chỉ in hoa chữ cái đầu tiên, in nghiêng, không in đậm.</li>
+                                    </ul>
+
+                                    <h5 class="fw-bold mt-3">b. Quy định bảng biểu, đơn vị đo lường</h5>
+                                    <p><strong>Bảng, biểu, hình ảnh,…</strong></p>
+                                    <ul>
+                                        <li>Bảng biểu, đồ thị rõ ràng, có chú thích và trích nguồn (nếu có)...</li>
+                                        <li>Hình ảnh là hình chụp, hình vẽ từ máy tính, sơ đồ...</li>
+                                        <li>Các bảng, biểu, đồ thị và hình vẽ nên được trình bày đen trắng.</li>
+                                        <li>Tên của Bảng được ghi phía trên bảng, chú thích cho bảng ghi phía dưới bảng.</li>
+                                    </ul>
+
+                                    <div class="card bg-light p-3 mb-3 border-0">
+                                        <p class="fw-bold mb-1">VD: Bảng 3. Ma trận nhân tố xoay</p>
+                                        <table class="table table-bordered bg-white text-center">
+                                            <thead>
+                                                <tr>
+                                                    <th rowspan="2" class="align-middle">Biến</th>
+                                                    <th colspan="4">Thành phần</th>
+                                                </tr>
+                                                <tr>
+                                                    <th>1</th>
+                                                    <th>2</th>
+                                                    <th>3</th>
+                                                    <th>4</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>KNTT3</td>
+                                                    <td>.884</td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>KNTT2</td>
+                                                    <td>.880</td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>KNTT5</td>
+                                                    <td>.827</td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p class="text-end fst-italic mb-0">Nguồn: Nhóm tác giả (2021)</p>
+                                    </div>
+
+                                    <p>Sử dụng các thuật ngữ: Hình 1, Hình 2... để liệt kê thứ tự.</p>
+                                    <p><strong>VD: Hình 3.</strong> Mức độ trao đổi thông tin giữa các hộ tham gia liên kết</p>
+                                    <ul>
+                                        <li>Các hình vẽ phải được nhóm (group) để dễ dàng biên tập.</li>
+                                        <li>Tên của hình, biểu đồ, đồ thị,… ghi phí dưới hình, biểu đồ, đồ thị…</li>
+                                    </ul>
+                                    <p class="fst-italic"><strong>Lưu ý:</strong> Trong nội dung bài báo, khi tham chiếu bảng, biểu phải ghi rõ “hình số…”, “bảng số…” không ghi chung chung “hình trên”, “bảng dưới”…</p>
+
+                                    <p class="fw-bold mt-3">Đơn vị đo lường</p>
+                                    <ul>
+                                        <li>Chiều dài, diện tích, thể tích: mm, cm, km, mm2, cm2, m3, mL, µL, L,…</li>
+                                        <li>Khối lượng: g, kg, ng, µg, mg, kg, t,…</li>
+                                        <li>Nồng độ: nM, µM, mM, M, %,…</li>
+                                        <li>Tên gọi, ký hiệu trong toàn bài báo phải được trình bày đồng nhất.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    <strong>V. Quy định trích dẫn</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#rulesAccordion">
+                                <div class="accordion-body">
+                                    <h5 class="fw-bold mt-2">1. Trích dẫn hợp lý</h5>
+                                    <ul>
+                                        <li>Trích dẫn hợp lý là trích dẫn không làm sai ý tác giả...</li>
+                                        <li>Nguồn trích dẫn phải được ghi nhận khi nội dung trích dẫn được sử dụng...</li>
+                                        <li>Quy định trích dẫn này được áp dụng theo chuẩn APA (Hiệp hội Tâm lý học Mỹ).</li>
+                                    </ul>
+
+                                    <h5 class="fw-bold mt-3">2. Quy tắc khi trích dẫn</h5>
+                                    <ul>
+                                        <li>Mọi ý kiến, khái niệm có ý nghĩa khoa học... phải được chú dẫn ở cuối trang...</li>
+                                        <li>Không ghi học hàm, học vị, địa vị xã hội của tác giả vào thông tin trích dẫn.</li>
+                                        <li>Các tài liệu bằng tiếng nước ngoài phải giữ nguyên văn, không phiên âm, không dịch.</li>
+                                        <li>
+                                            Lưu ý khi dẫn tên tác giả:
+                                            <ul>
+                                                <li>Người nước ngoài: Dùng họ (Barack Obama -> Obama, B.).</li>
+                                                <li>Người Việt Nam: Dùng tên (Trần Văn Hùng -> Hung, T.V.).</li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+
+                                    <h5 class="fw-bold mt-3">3. Các hình thức trích dẫn</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered align-middle">
+                                            <thead class="text-center fw-bold">
+                                                <tr>
+                                                    <th width="5%">Stt</th>
+                                                    <th width="20%">Nguồn</th>
+                                                    <th>Diễn giải</th>
+                                                    <th width="25%">Ví dụ</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-center">1</td>
+                                                    <td>Không có tác giả</td>
+                                                    <td>(“Tiêu đề tác phẩm,” 2018)</td>
+                                                    <td>“Văn học Việt Nam, 2018)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-center">2</td>
+                                                    <td>1 tác giả</td>
+                                                    <td>Đặt trong ngoặc đơn tên tác giả, năm xuất bản.</td>
+                                                    <td>(Taylor, 2018)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-center">3</td>
+                                                    <td>2 tác giả</td>
+                                                    <td>Ghi cả 2 tên tác giả với ký tự “&” ở giữa, năm xuất bản.</td>
+                                                    <td>(Taylor & Kotler, 2018)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-center">4</td>
+                                                    <td>3 – 5 tác giả</td>
+                                                    <td>Liệt kê tất cả tên, phân biệt bởi dấu (,) cuối cùng ghi “và nnk.” hoặc “và cộng sự”.</td>
+                                                    <td>(McGuire, Morrison, Reynolds, & Thomas, 2014)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-center">6</td>
+                                                    <td>Tổ chức</td>
+                                                    <td>(Trung tâm Kiểm soát và Phòng ngừa Dịch bệnh [CDC], 2018)</td>
+                                                    <td>(CDC, 2018)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-center">8</td>
+                                                    <td>Trích dẫn trực tiếp</td>
+                                                    <td>Ghi thêm số trang và đưa nội dung trích dẫn trong ngoặc kép</td>
+                                                    <td>(Obama, 2014, p.97-98).</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <h5 class="fw-bold mt-3">4. Cách trình bày danh mục tài liệu tham khảo</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered align-middle">
+                                            <thead class="text-center fw-bold">
+                                                <tr>
+                                                    <th width="15%">Loại ấn phẩm</th>
+                                                    <th width="40%">Thông tin tài liệu tham khảo</th>
+                                                    <th>Ví dụ</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Sách</td>
+                                                    <td>Tên tác giả (năm xuất bản). <em>Tên sách in nghiêng</em>, nơi xuất bản: Nhà xuất bản.</td>
+                                                    <td>Smith, J. (2008). <em>The Wealth of Nations</em>. New York: Penguin Books.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Bài báo tạp chí</td>
+                                                    <td>Tên tác giả. (Năm). Tên bài báo. <em>Tên tạp chí, tập in nghiêng</em>(số), trang số. DOI</td>
+                                                    <td>Johnson, K. (2015). The effects of climate change. <em>Journal of Ecology, 103</em>(4), 789-796.</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Luận văn, luận án</td>
+                                                    <td>Tên tác giả (năm). <em>Tên đề tài in nghiêng</em>, bậc học, cơ sở đào tạo.</td>
+                                                    <td>Nguyen, T. (2019). <em>The effects of social media</em> (Master's thesis, National University).</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Website</td>
+                                                    <td>Tên tác giả (ngày đăng) tiêu đề, <em>Tên website in nghiêng</em>, link.</td>
+                                                    <td>Hotcourses Vietnam; 2022... (URL)</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <h5 class="fw-bold mt-3">5. Quy chuẩn viết tắt, ngày tháng, con số</h5>
+                                    <ul>
+                                        <li><strong>Viết tắt:</strong> Phải dùng ít nhất 3 lần, giới thiệu ngay lần đầu. (VD: World Bank (WB)).</li>
+                                        <li><strong>Ngày tháng:</strong> VN (Ngày/tháng/năm); Anh (tháng..., ngày... năm...).</li>
+                                        <li>
+                                            <strong>Con số:</strong>
+                                            <ul>
+                                                <li>Tiếng Việt: Dấu phẩy (,) cho thập phân; Dấu chấm (.) cho hàng ngàn. (VD: 200.000,50 đồng).</li>
+                                                <li>Tiếng Anh: Ngược lại.</li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingSix">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                                    <strong>VI. Bản quyền bài báo</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#rulesAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Tác giả hoàn toàn đồng ý trao bản quyền nội dung bài báo, bao gồm cả phần tóm tắt cho Tạp chí để khai thác kể từ ngày Tạp chí nhận bài báo.</li>
+                                        <li>Tác giả hoàn toàn chịu trách nhiệm nội dung và tính hợp pháp về bản quyền của bài báo.</li>
+                                        <li>Tác giả không được gửi đăng bài báo trên các tạp chí khác cho đến khi có quyết định xét duyệt cuối cùng là “Không chấp nhận đăng” của Tạp chí hoặc sau 45 ngày chưa có phản hồi.</li>
+                                        <li>Trong trường hợp xảy ra tranh chấp bản quyền, Tạp chí bảo lưu quyền không đăng tải, đình chỉ phát hành.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-end mt-4 mb-2">
+                            <small class="text-muted fst-italic">Nguồn: TẠP CHÍ KHOA HỌC YERSIN</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    ul.dashed-list {
+        list-style-type: none;
+    }
+
+        ul.dashed-list > li:before {
+            content: "- ";
+            text-indent: -5px;
+        }
+
+    .accordion-button strong {
+        font-size: 1.1rem;
+    }
+</style>

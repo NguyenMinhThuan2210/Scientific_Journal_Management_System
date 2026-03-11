@@ -1,0 +1,289 @@
+﻿@model TapChiKhoaHoc.ViewModels.ChiTietBaiBaoViewModel
+@using TapChiKhoaHoc.Helpers
+@{
+    ViewData["Title"] = "Chi tiết bài báo";
+    Layout = "_Layout";
+    var pdfFile = Model.DanhSachTapTin?.FirstOrDefault(x => x.LoaiTapTin == "Chính");
+}
+
+<div class="container my-4" style="font-size: 0.9rem;">
+    <div class="row">
+        <div class="col-md-1 mb-3">
+            <div class="sticky-top" style="top: 80px; z-index: 10;">
+                <a asp-controller="tacgia" asp-action="Index"
+                   class="back-arrow-icon"
+                   title="Quay lại trang chủ">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-11">
+
+            @if ((!string.IsNullOrEmpty(Model.LyDoTuChoiSoBo) || !string.IsNullOrEmpty(Model.QuyetDinhCuoiCung))
+                        && Model.TrangThai != "Sẵn sàng xuất bản" && Model.TrangThai != "Đã xuất bản")
+            {
+                string borderClass = "border-warning";
+                string titleText = "Yêu cầu chỉnh sửa / Bổ sung";
+
+                if (Model.QuyetDinhCuoiCung == "Không được đăng" || Model.TrangThai == "Từ chối sơ bộ" || Model.TrangThai == "Từ chối sau phản biện")
+                {
+                    borderClass = "border-danger";
+                    titleText = "Thông báo về việc Đăng bài"; 
+                }
+                else if (Model.QuyetDinhCuoiCung == "Được đăng")
+                {
+                    borderClass = "border-success";
+                    titleText = "Thông báo về việc Đăng bài";
+                }
+
+                <div class="card shadow-sm mb-4 border-0 border-start border-4 @borderClass">
+                    <div class="card-body py-3">
+
+                        <div class="mb-3 border-bottom pb-2">
+                            <h6 class="fw-bold text-uppercase text-secondary mb-0" style="letter-spacing: 0.5px;">
+                                <i class="fas fa-info-circle me-2"></i> @titleText
+                            </h6>
+                        </div>
+
+                        <div class="ps-1" style="font-size: 0.95rem;">
+
+                            @if (!string.IsNullOrEmpty(Model.LyDoTuChoiSoBo))
+                            {
+                                <div class="mb-3">
+                                    <span class="fw-bold text-dark">Nội dung nhận xét sơ bộ:</span>
+                                    <p class="mb-0 mt-1 text-dark text-justify">@Model.LyDoTuChoiSoBo</p>
+                                </div>
+                            }
+
+                            @if (!string.IsNullOrEmpty(Model.QuyetDinhCuoiCung))
+                            {
+                                <div class="mb-2">
+                                    <span class="fw-bold text-dark">Kết luận của Ban biên tập:</span>
+                                    <span class="text-uppercase fw-bold ms-1 text-dark">
+                                        @Model.QuyetDinhCuoiCung
+                                    </span>
+                                </div>
+
+                                <div class="mb-2">
+                                    <span class="fw-bold text-dark">Văn bản tổng hợp ý kiến:</span>
+                                    <span class="ms-1">
+                                        <i class="fas fa-paperclip text-secondary me-1"></i>
+                                        <a href="#ketQuaPhanBien" class="text-decoration-underline text-primary fst-italic">
+                                            Xem chi tiết và tải về tại mục "Kết quả phản biện"
+                                        </a>
+                                    </span>
+                                </div>
+                            }
+                        </div>
+
+                        @if (Model.TrangThai == "Từ chối sơ bộ - yêu cầu chỉnh sửa" ||
+                                            Model.TrangThai == "Chờ chỉnh sửa" ||
+                                            Model.TrangThai == "Chờ chỉnh sửa sau phản biện")
+                        {
+                            <div class="mt-3 pt-2">
+                                <a asp-action="NopLaiBaiBao" asp-route-id="@Model.BaiBaoId" class="btn btn-outline-primary btn-sm fw-bold">
+                                     Tiến hành chỉnh sửa & Nộp lại
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            @if (Model.TrangThai == "Sẵn sàng xuất bản" || Model.TrangThai == "Đã xuất bản")
+            {
+                <div class="alert alert-success shadow-sm mb-4" role="alert">
+                    <h5 class="alert-heading fs-6 fw-bold mb-0">
+                        <i class="fas fa-check-circle me-2"></i>Bài báo đã được duyệt xuất bản.
+                    </h5>
+                </div>
+            }
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0 fw-bold text-uppercase">Thông tin bài báo</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 border-end">
+                            <table class="table table-sm table-borderless">
+                                <tr>
+                                    <td style="width: 140px;" class="fw-bold text-muted">Mã bài báo:</td>
+                                    <td class="fw-bold text-primary">@Model.BaiBaoId</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-muted">Ngày gửi:</td>
+                                    <td>@Model.NgayGui?.ToString("dd/MM/yyyy")</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-muted">Lĩnh vực:</td>
+                                    <td>@Model.TenLinhVuc</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-muted">Trạng thái:</td>
+                                    <td>
+                                        <span class="badge bg-info text-dark">@Model.TrangThai</span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="fw-bold text-muted mb-1">Tiêu đề:</label>
+                                <p class="fw-bold text-dark mb-1">@Model.TieuDeVn</p>
+                                <p class="fst-italic text-secondary small">@Model.TieuDeEn</p>
+                            </div>
+                            <div class="mb-3">
+                                <label class="fw-bold text-muted mb-1">Tóm tắt (VN):</label>
+                                <p class="text-dark mb-0 text-justify">@Model.TomTatVn</p>
+                            </div>
+                            <div class="mb-3">
+                                <label class="fw-bold text-muted mb-1">Tóm tắt (EN):</label>
+                                <p class="text-dark mb-0 text-justify">@Model.TomTatEn</p>
+                            </div>
+                            <div class="mb-3">
+                                <label class="fw-bold text-muted mb-1">Từ khóa:</label>
+                                <p class="fst-italic mb-0 text-primary">@Model.TuKhoa</p>
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="my-3">
+                    <div>
+                        <label class="fw-bold text-muted mb-1">Tài liệu tham khảo:</label>
+                        <div class="text-dark" style="white-space: pre-wrap; font-size: 0.9rem;">@Model.TaiLieuThamKhao</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">
+                    <h6 class="mb-0">Danh sách tác giả</h6>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Họ tên</th>
+                                <th>Email</th>
+                                <th>Đơn vị công tác</th>
+                                <th>Vai trò</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var author in Model.DanhSachTacGia)
+                            {
+                                <tr>
+                                    <td>@author.HoTen</td>
+                                    <td>@author.Email</td>
+                                    <td>@author.CoQuan</td>
+                                    <td>
+                                        @if (author.VaiTro == "Tác giả liên hệ")
+                                        {
+                                            <span class="badge bg-primary">@author.VaiTro</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">@author.VaiTro</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0">Lịch sử tệp tin</h6>
+                    <small class="text-muted fst-italic">(Xếp theo ngày tải mới nhất)</small>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Loại tệp</th>
+                                <th>Tên tệp tin</th>
+                                <th>Ngày tải</th>
+                                <th class="text-center" style="width: 120px;">Tải xuống</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var file in Model.DanhSachTapTin.OrderByDescending(f => f.NgayTai))
+                            {
+                                <tr>
+                                    <td>
+                                        @if (file.LoaiTapTin == "Chính")
+                                        {
+                                            <span class="badge bg-primary">@file.LoaiTapTin</span>
+                                        }
+                                        else
+                                        {
+
+                                            <span class="badge bg-info text-dark">@file.LoaiTapTin</span>
+                                        }
+                                    </td>
+                                    <td class="text-truncate" style="max-width: 300px;" title="@file.TenFile">@file.TenFile</td>
+                                    <td>@file.NgayTai.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td class="text-center">
+                                        <a href="@CloudinaryHelper.GetDownloadUrl(file.FileUrl, file.TenFile)"
+                                           target="_blank"
+                                           class="btn btn-sm btn-primary shadow-sm"
+                                           title="Tải: @file.TenFile">
+                                            <i class="fas fa-download me-1"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4" id="ketQuaPhanBien">
+                <div class="card-header d-flex justify-content-between align-items-center bg-warning bg-opacity-25">
+                    <h6 class="mb-0 text-dark fw-bold">Kết quả phản biện</h6>
+                    <small class="text-muted fst-italic">Góp ý cuối cùng từ Ban biên tập</small>
+                </div>
+                <div class="card-body p-0">
+                    @if (!string.IsNullOrEmpty(Model.FileNhanXetCuoiCungUrl))
+                    {
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Loại tệp</th>
+                                    <th>Tên tệp tin</th>
+                                    <th>Ngày tổng hợp</th>
+                                    <th class="text-center" style="width: 120px;">Tải xuống</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge bg-danger">Tổng hợp kết quả</span></td>
+                                    <td>@System.IO.Path.GetFileName(Model.FileNhanXetCuoiCungUrl)</td>
+                                    <td>@(Model.NgayTongHopKetQuaPhanBien.HasValue? Model.NgayTongHopKetQuaPhanBien.Value.ToString("dd/MM/yyyy HH:mm") : "Chưa có")</td>
+                                    <td class="text-center">
+                                        <a href="@CloudinaryHelper.GetDownloadUrl(Model.FileNhanXetCuoiCungUrl, $"KetQuaPhanBien_{Model.BaiBaoId}")"
+                                           target="_blank"
+                                           class="btn btn-sm btn-primary shadow-sm"
+                                           title="Tải Về">
+                                            <i class="fas fa-download me-1"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="p-3 text-center text-muted">
+                            <i class="fas fa-file-invoice mb-2 fs-4 d-block"></i>
+                            Chưa có file nhận xét từ admin.
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Xác nhận OTP";
+}
+
+<div class="login-container">
+    <div class="text-center">
+        <h4 class="mb-3"><i class="fa-solid fa-key me-2"></i>Xác nhận mã OTP</h4>
+        <p>Vui lòng nhập mã để hoàn tất đăng ký.</p>
+        <hr />
+    </div>
+
+    @if (ViewBag.Loi != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Loi</div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+
+    <form asp-action="XacNhanOtp" method="post">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label class="form-label">Mã OTP</label>
+            <input type="text" name="otp" class="form-control form-control-lg text-center" maxlength="6" required />
+        </div>
+
+        <div class="d-grid">
+            <button type="submit" class="btn btn-primary w-100">Xác nhận</button>
+        </div>
+    </form>
+
+    <div class="text-center mt-3" id="resend-container">
+        <p class="text-muted" id="timer-text">
+            Bạn có thể gửi lại OTP sau: <strong id="timer">05:00</strong>
+        </p>
+        <a asp-action="GuiLaiOtpDangKy" id="resend-link" class="btn btn-link d-none">
+            Gửi lại mã OTP
+        </a>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            var expireTimeString = '@Html.Raw(ViewBag.ExpireTime)';
+            if (!expireTimeString) return;
+
+            var expireTime = new Date(expireTimeString);
+            var timerText = $("#timer-text");
+            var timerDisplay = $("#timer");
+            var resendLink = $("#resend-link");
+
+            var interval = setInterval(function () {
+                var now = new Date();
+                var secondsRemaining = Math.floor((expireTime - now) / 1000);
+
+                if (secondsRemaining <= 0) {
+                    clearInterval(interval);
+                    timerText.addClass("d-none"); 
+                    resendLink.removeClass("d-none");
+                } else {
+                    var minutes = Math.floor(secondsRemaining / 60);
+                    var seconds = secondsRemaining % 60;
+                    timerDisplay.text(
+                        (minutes < 10 ? "0" : "") + minutes + ":" + (seconds < 10 ? "0" : "") + seconds
+                    );
+                }
+            }, 1000);
+        });
+    </script>
+}

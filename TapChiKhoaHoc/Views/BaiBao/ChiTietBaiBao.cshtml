@@ -1,0 +1,175 @@
+﻿@model TapChiKhoaHoc.ViewModels.ChiTietBaiBaoViewModel
+@using TapChiKhoaHoc.Helpers
+@{
+    ViewData["Title"] = Model.TieuDeVn;
+    var pdfFile = Model.DanhSachTapTin?.FirstOrDefault(x => x.LoaiTapTin == "Chính");
+}
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-1 mb-3">
+            <div class="sticky-top" style="top: 80px; z-index: 10;">
+                <a asp-controller="Home" asp-action="Index"
+                   class="back-arrow-icon"
+                   title="Quay lại trang chủ">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-11">
+
+            <h3 class="fw-bold text-uppercase mb-4" style="color: #333;">@Model.TieuDeVn</h3>
+
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+
+                    <div class="card shadow-sm border-0 mb-3">
+                        <div class="card-body p-0">
+                            <table class="table table-bordered mb-0" style="font-size: 0.9rem; table-layout: fixed; width: 100%;">
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold bg-light" style="width: 35%;">File:</td>
+
+                                        <td class="text-break">
+                                            @if (pdfFile != null)
+                                            {
+                                                <a href="@CloudinaryHelper.GetDownloadUrl(pdfFile.FileUrl, pdfFile.TenFile)"
+                                                   target="_blank" class="text-decoration-none">
+                                                    <i class="fas fa-paperclip me-1"></i> Tải bài viết
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">Đang cập nhật</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold bg-light">Title:</td>
+                                        <td class="fst-italic text-muted text-break">@Model.TieuDeEn</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold bg-light">Ngày nhận bài:</td>
+                                        <td>@(Model.NgayGui.HasValue? Model.NgayGui.Value.ToString("dd/MM/yyyy") : "...")</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold bg-light">Ngày xét duyệt:</td>
+                                        <td>@(Model.NgayXuLySoBo.HasValue? Model.NgayXuLySoBo.Value.ToString("dd/MM/yyyy") : "...")</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold bg-light">Ngày xuất bản:</td>
+                                        <td>@(Model.NgayXuatBan.HasValue? Model.NgayXuatBan.Value.ToString("dd/MM/yyyy") : "...")</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold bg-light">Tác giả:</td>
+                                        <td class="text-break">
+                                            @if (Model.DanhSachTacGia != null)
+                                            {
+                                                <span style="color: #007bff;">
+                                                    @string.Join(", ", Model.DanhSachTacGia.Select(t => t.HoTen))
+                                                </span>
+                                            }
+                                        </td>
+                                    </tr>
+                                    @if (Model.TrangDau != null && Model.TrangCuoi != null)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold bg-light">Trang:</td>
+                                            <td>@Model.TrangDau - @Model.TrangCuoi</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm border rounded-0 mb-3">
+                        <div class="card-header fw-bold text-white rounded-0" style="background-color: #aecce2; color: #333 !important; border-bottom: none;">
+                            Chuyên mục
+                        </div>
+                        <div class="card-body p-3">
+                            <a href="@Url.Action("DanhSachTheoLinhVuc", "BaiBao", new { id = Model.LinhVucId })" class="text-uppercase text-decoration-none" style="color: #007bff; font-weight: 500;">
+                                @Model.TenLinhVuc
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card shadow-sm border rounded-0">
+                        <div class="card-header fw-bold text-white rounded-0" style="background-color: #aecce2; color: #333 !important; border-bottom: none;">
+                            Tạp chí
+                        </div>
+                        <div class="card-body p-3">
+                            @if (Model.SoId != null)
+                            {
+                                <a href="@Url.Action("ChiTietSo", "TapChi", new { id = Model.SoId })" class="text-decoration-none" style="color: #007bff; font-weight: 500;">
+                                    @Model.TenSo
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">Chưa xếp số</span>
+                            }
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-8 ps-lg-4">
+
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-secondary mb-2">Tóm tắt</h5>
+                        <p class="text-justify" style="line-height: 1.6;">
+                            @Model.TomTatVn
+                        </p>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.TomTatEn))
+                    {
+                        <div class="mb-4">
+                            <h5 class="fw-bold text-secondary mb-2">Abstract</h5>
+                            <p class="text-justify fst-italic" style="line-height: 1.6;">
+                                @Model.TomTatEn
+                            </p>
+                        </div>
+                    }
+
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-secondary mb-2">Từ khóa</h5>
+                        <p class="text-muted">
+                            @(string.IsNullOrEmpty(Model.TuKhoa) ? "Đang cập nhật" : Model.TuKhoa)
+                        </p>
+                    </div>
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-secondary mb-2">Tài liệu tham khảo</h5>
+                        <div class="text-muted" style="font-size: 0.95rem; line-height: 1.6; white-space: pre-line;">
+                            @(string.IsNullOrEmpty(Model.TaiLieuThamKhao) ? "Đang cập nhật..." : Model.TaiLieuThamKhao)
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .text-justify {
+        text-align: justify;
+    }
+
+    .table td {
+        vertical-align: middle;
+        padding: 10px 15px;
+    }
+
+    .bg-light {
+        background-color: #f8f9fa !important;
+        color: #555;
+    }
+    .card-header {
+        font-size: 0.95rem;
+        text-transform: none;
+    }
+</style>

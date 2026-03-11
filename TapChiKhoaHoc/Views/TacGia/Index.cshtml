@@ -1,0 +1,149 @@
+﻿@model IEnumerable<TapChiKhoaHoc.ViewModels.TheoDoiBaiBaoViewModel>
+
+@{
+    ViewData["Title"] = "Quản lý bài viết";
+    Layout = "_Layout";
+}
+
+<div class="container my-4">
+    <div class="row">
+        <div class="col-md-1 mb-3">
+            <div class="sticky-top" style="top: 80px; z-index: 10;">
+                <a asp-controller="Home" asp-action="Index"
+                   class="back-arrow-icon"
+                   title="Quay lại trang chủ">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-11">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0">Danh sách bài viết của tôi</h4>
+                <a asp-action="GuiBai" class="btn btn-navi">
+                    <i class="fas fa-plus me-1"></i> Gửi bài viết mới
+                </a>
+            </div>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <form asp-action="Index" method="get">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <input type="text" name="searchTerm" class="form-control form-control-sm"
+                                       placeholder="Tìm theo tên bài báo..." value="@ViewData["CurrentSearch"]">
+                            </div>
+                            <div class="col-md-4">
+
+                                @{
+                                    var currentStatus = ViewData["CurrentStatus"]?.ToString() ?? "";
+                                }
+                                <select name="statusFilter" class="form-select form-select-sm" onchange="this.form.submit()">
+                                    <option value="" selected="@(currentStatus == "")">Tất cả trạng thái</option>
+
+                                    <option value="Chờ duyệt sơ bộ" selected="@(currentStatus == "Chờ duyệt sơ bộ")">Chờ duyệt sơ bộ</option>
+                                    <option value="Từ chối sơ bộ - yêu cầu chỉnh sửa" selected="@(currentStatus == "Từ chối sơ bộ - yêu cầu chỉnh sửa")">Yêu cầu chỉnh sửa (Sơ bộ)</option>
+                                    <option value="Đã duyệt sơ bộ" selected="@(currentStatus == "Đã duyệt sơ bộ")">Đã duyệt sơ bộ</option>
+                                    <option value="Đang chờ phản biện" selected="@(currentStatus == "Đang chờ phản biện")">Đang chờ phản biện</option>
+                                    <option value="Chờ chỉnh sửa sau phản biện" selected="@(currentStatus == "Chờ chỉnh sửa sau phản biện")">Chờ chỉnh sửa (Sau phản biện)</option>
+                                    <option value="Sẵn sàng xuất bản" selected="@(currentStatus == "Sẵn sàng xuất bản")">Sẵn sàng xuất bản</option>
+
+                                    <option value="Từ chối sơ bộ" selected="@(currentStatus == "Từ chối sơ bộ")">Từ chối sơ bộ</option>
+                                    <option value="Từ chối sau phản biện" selected="@(currentStatus == "Từ chối sau phản biện")">Từ chối sau phản biện</option>
+                                    <option value="Đã xuất bản" selected="@(currentStatus == "Đã xuất bản")">Đã xuất bản</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button type="submit" class="btn btn-sm btn-primary w-100">Lọc</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <table class="table table-hover table-bordered" style="font-size: 0.9rem;">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-center" style="width: 50px;">STT</th>
+                                <th class="text-center" style="width: 40%; min-width: 300px;">Tiêu đề bài báo (VN)</th>
+                                <th class="text-center" style="width: 15%; white-space: nowrap;">Lĩnh vực</th>
+                                <th class="text-center" style="white-space: nowrap;">Ngày gửi</th>
+                                <th class="text-center" style="width: 15%;">Trạng thái</th>
+                                <th class="text-center" style="width: 80px;">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (!Model.Any())
+                            {
+                                <tr>
+                                    <td colspan="6" class="text-center">Bạn chưa gửi bài viết nào.</td>
+                                </tr>
+                            }
+                            else
+                            {
+                                int stt = 1;
+                                foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>@(stt++)</td>
+                                        <td class="fw-bold">@item.TieuDe</td>
+                                        <td class="text-center"> @item.TenLinhVuc</td>
+                                        <td class="text-center"> @item.NgayGui.ToString("dd/MM/yyyy")</td>
+                                        <td class="text-center">
+                                            @if (item.TrangThai == "Chờ duyệt sơ bộ")
+                                            {
+                                                <span class="badge bg-secondary">@item.TrangThai</span>
+                                            }
+                                            else if (item.TrangThai.Contains("Chờ chỉnh sửa"))
+                                            {
+                                                <span class="badge bg-warning text-dark">
+                                                     @item.TrangThai
+                                                </span>
+                                            }
+                                            else if (item.TrangThai == "Sẵn sàng xuất bản" || item.TrangThai == "Đã xuất bản")
+                                            {
+                                                <span class="badge bg-success">@item.TrangThai</span>
+                                            }
+                                            else if (item.TrangThai.Contains("Từ chối"))
+                                            {
+                                                <span class="badge bg-danger">@item.TrangThai</span>
+                                            }
+                                            else if (item.TrangThai == "Chờ tổng hợp kết quả phản biện" || item.TrangThai == "Đang chờ phản biện")
+                                            {
+                                                <span class="badge bg-info text-dark">@item.TrangThai</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-light text-dark border">@item.TrangThai</span>
+                                            }
+                                        </td>
+
+                                        <td class="text-center">
+                                            <a asp-action="ChiTietBaiBao" asp-route-id="@item.BaiBaoId" class="btn btn-sm btn-info " title="Xem chi tiết">
+                                                <i class="fas fa-eye "></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

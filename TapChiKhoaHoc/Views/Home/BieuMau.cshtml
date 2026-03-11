@@ -1,0 +1,82 @@
+﻿@{
+    ViewData["Title"] = "Các Biểu mẫu";
+    Layout = "_Layout";
+}
+
+<div class="container my-4">
+    <div class="row">
+        <div class="col-md-1 mb-3">
+            <div class="sticky-top" style="top: 80px; z-index: 10;">
+                <a asp-controller="Home" asp-action="Index"
+                   class="back-arrow-icon"
+                   title="Quay lại trang chủ">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-11">
+            <div class="mb-3 border-bottom pb-2">
+                <h4 class="mb-0 text-uppercase fw-bold text-dark">CÁC BIỂU MẪU</h4>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+
+                        <div class="list-group-item p-4">
+                            <div class="d-flex flex-column">
+                                <h5 class="mb-2 text-dark fw-bold" style="font-size: 1.05rem;">
+                                    1. Mẫu trình bày bài báo Khoa học đăng trên Tạp chí Khoa học
+                                </h5>
+                                <div class="text-muted small">
+                                    <i class="fas fa-paperclip me-1"></i>File đính kèm:
+                                    <a href="~/BieuMau/Mau_bai_bao_khoa_hoc.docx" class="fw-bold text-primary text-decoration-none ms-1">Tải về tại đây</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="list-group-item p-4">
+                            <div class="d-flex flex-column">
+                                <h5 class="mb-2 text-dark fw-bold" style="font-size: 1.05rem;">
+                                    2. Phiếu chỉnh sửa bài báo theo yêu cầu Phản biện
+                                </h5>
+                                <div class="text-muted small">
+                                    <i class="fas fa-paperclip me-1"></i>File đính kèm:
+                                    <a href="~/BieuMau/Phieu_chinh_sua_bai_bao_theo_yeu_cau_Phan_bien.docx" class="fw-bold text-primary text-decoration-none ms-1">Tải về tại đây</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="list-group-item p-4">
+                            <div class="d-flex flex-column">
+                                <h5 class="mb-2 text-dark fw-bold" style="font-size: 1.05rem;">
+                                    3. Phiếu phản biện (dùng trong trường hợp phản biện không sử dụng textbox)
+                                </h5>
+                                <div class="text-muted small">
+                                    <i class="fas fa-paperclip me-1"></i>File đính kèm:
+                                    <a href="~/BieuMau/Phieu_phan_bien.docx" class="fw-bold text-primary text-decoration-none ms-1">Tải về tại đây</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="text-end mt-4 mb-3 me-4">
+                        <small class="text-muted fst-italic">Nguồn: TẠP CHÍ KHOA HỌC YERSIN</small>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .list-group-item:hover {
+        background-color: #f8f9fa;
+    }
+
+    a:hover {
+        text-decoration: underline !important;
+    }
+</style>

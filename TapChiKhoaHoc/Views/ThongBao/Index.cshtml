@@ -1,0 +1,171 @@
+﻿@model IEnumerable<TapChiKhoaHoc.Models.ThongBao>
+
+@{
+    ViewData["Title"] = "Thông báo của tôi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var primaryBlue = "rgb(0, 122, 179)";
+    var darkBlue = "rgb(0, 44, 65)";
+}
+
+<style>
+    .journal-header {
+        color: @darkBlue;
+        font-family: 'Times New Roman', Times, serif;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+    }
+
+    .noti-item {
+        border-bottom: 1px solid #f0f0f0;
+        transition: background-color 0.2s;
+        border-left: 3px solid transparent;
+    }
+
+        .noti-item:hover {
+            background-color: #f9f9f9;
+        }
+        .noti-item.unread {
+            background-color: #f0f8ff; 
+            border-left: 3px solid @primaryBlue;
+        }
+
+    .noti-title {
+        color: @darkBlue;
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 1.1rem;
+        margin-bottom: 2px;
+    }
+
+    .noti-item.unread .noti-title {
+        font-weight: bold;
+    }
+
+    .noti-item.read .noti-title {
+        font-weight: normal;
+        color: #555;
+    }
+
+    .action-link {
+        font-size: 0.9rem;
+        color: @primaryBlue;
+        background: none;
+        border: none;
+        padding: 0;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+        .action-link:hover {
+            text-decoration: underline;
+            color: @darkBlue;
+        }
+
+    .btn-delete-item {
+        color: #ccc;
+        transition: color 0.2s;
+    }
+
+        .btn-delete-item:hover {
+            color: #dc3545;
+        }
+</style>
+
+<div class="container my-4">
+    <div class="row">
+        <div class="col-md-1 mb-3">
+            <div class="sticky-top" style="top: 80px; z-index: 10;">
+                <a asp-controller="Home" asp-action="Index"
+                   class="back-arrow-icon"
+                   title="Quay lại trang chủ">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-11">
+
+            <div class="d-flex justify-content-between align-items-end journal-header mb-3">
+                <div>
+                    <h3 class="mb-0 text-uppercase fw-bold">Thông báo</h3>
+                </div>
+
+                <div class="d-flex gap-4">
+                    @if (Model != null && Model.Any(x => x.DaXem == false))
+                    {
+                        <form asp-action="DanhDauDaDocTatCa" method="post">
+                            <button type="submit" class="action-link">
+                                <i class="fas fa-check-double me-1"></i> Đánh dấu đã đọc
+                            </button>
+                        </form>
+                    }
+
+                    @if (Model != null && Model.Any(x => x.DaXem == true))
+                    {
+                        <form asp-action="XoaTatCaDaDoc" method="post" onsubmit="return confirm('Bạn có chắc muốn xóa tất cả thông báo cũ (đã đọc) không?');">
+                            <button type="submit" class="action-link text-secondary">
+                                <i class="fas fa-trash-alt me-1"></i> Xóa tin đã đọc
+                            </button>
+                        </form>
+                    }
+                </div>
+            </div>
+
+            <div class="bg-white shadow-sm rounded-0">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="list-group list-group-flush">
+                        @foreach (var item in Model)
+                        {
+                            bool isUnread = item.DaXem == false;
+                            string itemClass = isUnread ? "unread" : "read";
+                            string icon = isUnread ? "fa-envelope text-primary" : "fa-envelope-open text-muted";
+
+                            <div class="list-group-item noti-item p-0 @itemClass d-flex align-items-center">
+
+                                <a href="@Url.Action("XemThongBao", "ThongBao", new { id = item.ThongBaoId })"
+                                   class="text-decoration-none p-3 flex-grow-1 d-flex align-items-start text-dark">
+
+                                    <div class="mt-1 me-3 text-center" style="width: 30px;">
+                                        <i class="fas @icon fs-5"></i>
+                                    </div>
+
+                                    <div class="w-100">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="noti-title">@item.TieuDe</span>
+                                            <small class="text-muted ms-2" style="font-size: 0.8rem;">
+                                                @item.NgayTao?.ToString("dd/MM/yyyy HH:mm")
+                                            </small>
+                                        </div>
+                                        <div class="text-secondary small text-truncate" style="max-width: 850px;">
+                                            @item.NoiDung
+                                        </div>
+                                    </div>
+                                </a>
+
+                                <div class="px-3 border-start">
+                                    <form asp-action="XoaThongBao" asp-route-id="@item.ThongBaoId" method="post" onsubmit="return confirm('Xóa thông báo này?');">
+                                        <button type="submit" class="btn btn-link btn-delete-item p-0" title="Xóa thông báo này">
+                                            <i class="fas fa-times fs-6"></i>
+                                        </button>
+                                    </form>
+                                </div>
+
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <div class="mb-3 text-muted opacity-25">
+                            <i class="fas fa-inbox fa-3x"></i>
+                        </div>
+                        <p class="text-muted" style="font-family: 'Times New Roman', serif;">Hiện tại không có thông báo nào.</p>
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
