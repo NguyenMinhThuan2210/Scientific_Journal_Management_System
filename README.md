@@ -1,7 +1,7 @@
 # Hệ Thống Quản Lý Bài Báo Khoa Học (Journal Management System)
 
-Dự án Khóa luận Tốt nghiệp (Nhóm 3 thành viên) - Trường Đại học Công Thương TP.HCM (HUIT). 
-Mục tiêu của dự án là số hóa và tự động hóa quy trình tiếp nhận, đánh giá phản biện, biên tập và xuất bản bài báo khoa học cho Tạp chí Khoa học Công nghệ của trường.
+Đồ án Khóa luận Tốt nghiệp (Nhóm 3 thành viên) 
+Mục tiêu của dự án là số hóa và tự động hóa quy trình tiếp nhận, đánh giá phản biện, biên tập và xuất bản bài báo khoa học cho Tạp chí Khoa học Công nghệ.
 
 ## Công nghệ sử dụng
 * **Phân hệ Web:** C#, ASP.NET Core MVC
