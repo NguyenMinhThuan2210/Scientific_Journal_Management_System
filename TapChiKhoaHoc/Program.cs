@@ -1,10 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
+using TapChiKhoaHoc.Helpers;
+using TapChiKhoaHoc.Interfaces;
 using TapChiKhoaHoc.Models;
 using TapChiKhoaHoc.Services;
 using TapChiKhoaHoc.ViewModels;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.Extensions.FileProviders;
-using TapChiKhoaHoc.Helpers;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<QlTapchiContext>(options =>
@@ -28,7 +29,7 @@ builder.Services.AddSingleton(cloudinarySettings);
 
 builder.Services.AddScoped<CloudinaryService>();
 
-
+builder.Services.AddScoped<IBaiBaoService, BaiBaoService>();
 builder.Services.AddScoped<KiemTraTrangThaiTaiKhoan>();
 builder.Services.AddControllersWithViews();
 
@@ -55,7 +56,6 @@ var app = builder.Build();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
